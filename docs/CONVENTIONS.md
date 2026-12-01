@@ -1,0 +1,41 @@
+# Lucila Olhasso — Project Conventions
+
+Same stack and pipeline as `kailua-sailing-web`, cut down to a one-page site.
+
+## Layout
+
+```
+app/
+  __init__.py       # exposes app = create_app()
+  factory.py        # app factory, config from the environment
+  routes.py         # register_routes(app); requirements list and WhatsApp link
+  templates/        # Jinja2: base, index, 404
+  static/css|js|img # img/ holds the photos once they arrive
+tests/
+  test_http_endpoints.py  # every route through the test client
+  test_responsive.py      # every page x viewport: overflow + visual baseline
+  visual.py               # baseline comparison, copied from Kailua
+  screenshots/linux/      # baseline rendered in the app image (see CLAUDE.md)
+scripts/gate.sh           # what the Gate workflow and Jenkins both run
+```
+
+## Code
+
+- Python 3.12, type hints everywhere, PEP 8 at 100 columns (`make lint`).
+- Coverage of `app/` is 100% with branches, enforced by `.coveragerc` inside
+  the gate.
+- Frontend: CSS custom properties, IntersectionObserver reveals, no JS
+  frameworks. Breakpoints 1024 / 768 / 480 px.
+
+## Configuration
+
+| Variable          | Purpose                                  |
+|-------------------|------------------------------------------|
+| `WHATSAPP_NUMBER` | Booking number, any format; digits kept  |
+| `SECRET_KEY`      | Flask secret                             |
+
+## Deploy
+
+PR to `main` → **Gate** (`scripts/gate.sh` in the image) → merge → **Deploy**
+triggers the Jenkins job `lucila-olhasso-web-prod`, which builds, reruns the
+gate and `docker compose up -d` behind nginx-proxy on port 7003.

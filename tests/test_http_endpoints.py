@@ -1,0 +1,61 @@
+"""Every route, happy and error paths, through the test client."""
+
+from __future__ import annotations
+
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from app.routes import REQUIREMENTS, WHATSAPP_MESSAGE, whatsapp_url
+
+
+def test_home_renders_every_requirement(client: Any) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    for title, detail in REQUIREMENTS:
+        assert title in html
+        assert detail in html
+
+
+def test_home_states_what_makes_it_exclusive(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    assert "a partir de 2027" in html
+    assert "Chipa obligatorio" in html
+    assert "no como el Kailua" in html
+    assert "50 pies" in html
+
+
+def test_home_links_to_the_configured_whatsapp(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    assert "https://wa.me/5491155550000?text=" in html
+
+
+def test_health(client: Any) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_unknown_path_is_a_styled_404(client: Any) -> None:
+    response = client.get("/no-existe")
+    assert response.status_code == 404
+    assert "Fuera de rumbo" in response.get_data(as_text=True)
+
+
+def test_static_assets_are_served(client: Any) -> None:
+    for path in ("/static/css/style.css", "/static/js/main.js"):
+        assert client.get(path).status_code == 200
+
+
+def test_whatsapp_url_keeps_only_digits_and_the_message() -> None:
+    url = urlparse(whatsapp_url("+54 (9) 11-1234"))
+    assert url.netloc == "wa.me"
+    assert url.path == "/549111234"
+    assert parse_qs(url.query)["text"] == [WHATSAPP_MESSAGE]
+
+
+def test_default_number_when_env_is_unset(monkeypatch: Any) -> None:
+    monkeypatch.delenv("WHATSAPP_NUMBER", raising=False)
+    from app.factory import _DEFAULT_WHATSAPP, create_app
+
+    assert create_app().config["WHATSAPP_NUMBER"] == _DEFAULT_WHATSAPP

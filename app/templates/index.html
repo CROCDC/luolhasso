@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="hero">
+  <div class="hero-img ph" data-ph="Foto principal: Lucila al timón, velero grande, luz dorada"></div>
+  <div class="hero-text reveal-hero">
+    <p class="kicker">Navegante · Río de la Plata</p>
+    <h1>Lucila Olhasso</h1>
+    <p class="lead">Navegaciones privadas, a bordo de lo mejor.<br>Agenda exclusiva a partir de 2027.</p>
+    <a class="btn" href="#reservar">Solicitar un turno</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro reveal">
+    <p class="eyebrow">Exclusividad</p>
+    <h2>Pocas fechas. Ninguna concesión.</h2>
+    <p>La agenda de Lucila está muy apretada: los turnos abren recién <strong>a partir de 2027</strong> y se otorgan solo a quienes cumplan, sin excepciones, cada uno de los requisitos de a bordo.</p>
+  </section>
+
+  <section class="gallery reveal">
+    <div class="ph tall" data-ph="Foto: velas desplegadas, tensas, nuevas"></div>
+    <div class="ph" data-ph="Foto: mate y chipa en la bañera"></div>
+    <div class="ph" data-ph="Foto: cabos adujados, cubierta impecable"></div>
+  </section>
+
+  <section class="reqs reveal" id="requisitos">
+    <p class="eyebrow">Requisitos</p>
+    <h2>Condiciones para navegar con Lucila</h2>
+    <ol>
+      {% for title, detail in requirements %}
+      <li><span>{{ "%02d" % loop.index }}</span><div><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="quote">
+    <div class="ph wide" data-ph="Foto: velero navegando al atardecer, toma amplia"></div>
+    <blockquote>“Sin chipa no se larga amarra.”</blockquote>
+  </section>
+
+  <section id="reservar" class="book reveal">
+    <p class="eyebrow">Reservas</p>
+    <h2>Solicitá tu turno</h2>
+    <p>Las reservas se gestionan únicamente por WhatsApp. Contá el barco, la eslora, la fecha deseada y qué chipa vas a llevar. Cada solicitud se evalúa en forma personal.</p>
+    <a class="btn btn-wa" href="{{ whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <p class="fine">Turnos disponibles desde enero de 2027 · Cupos muy limitados</p>
+  </section>
+</main>
+{% endblock %}
