@@ -14,13 +14,14 @@ WHATSAPP_MESSAGE = (
 REQUIREMENTS: list[tuple[str, str]] = [
     ("Velero de 50 pies en adelante", "Ni un pie menos."),
     ("Barco impecable",
-     "Limpio de proa a popa, por dentro y por fuera. "
-     "Aclaración necesaria: no como el Kailua."),
+     "Limpio de proa a popa, por dentro y por fuera: no como el Kailua."),
     ("Velas al 100%", "Nada de velas viejas, estiradas ni remendadas."),
     ("Cabos en excelente estado", "Sin deshilachados, sin nudos misteriosos, sin cocas."),
     ("Maniobras claras y sencillas", "Cada maniobra se explica antes y se ejecuta sin gritos."),
     ("Máximo 10 viradas por salida",
      "Ni una más: acá se viene a navegar, no a esforzarse de más."),
+    ("Solo clubes de élite",
+     "YCA o Náutico San Isidro. No voy a clubes de pobres como el Buchardo."),
     ("Mucha comida a bordo", "Chipa obligatorio. Mate, y otras bebidas bien surtidas."),
 ]
 

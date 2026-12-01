@@ -165,7 +165,7 @@ section{padding:8rem var(--gutter)}
 .rules li{display:flex;gap:1.5rem;padding:1.9rem 0;border-bottom:1px dashed var(--rule)}
 .rules li:last-child:nth-child(odd){grid-column:1/-1;flex-direction:column;align-items:center;gap:.4rem;text-align:center;border-bottom:0}
 .rules li:last-child:nth-child(odd) span{flex:none;text-align:center}
-.rules li:nth-last-child(2):nth-child(even),.rules li:nth-last-child(3):nth-child(odd){border-bottom-style:solid}
+.rules li:last-child,.rules li:nth-last-child(2):nth-child(odd){border-bottom:0}
 .rules li span{flex:0 0 2.6rem;font:400 1.5rem/1.25 var(--serif);color:var(--brass-lo);text-align:right}
 .rules h3{font-size:1.75rem;font-weight:500;line-height:1.15;margin-bottom:.45rem}
 .rules li p{color:var(--muted);font-size:1rem;line-height:1.6}
@@ -313,10 +313,9 @@ section{padding:8rem var(--gutter)}
   .rules-wrap{padding-left:12px;padding-right:12px}
   .rules{padding-top:4rem}
   .rules ol{grid-template-columns:1fr}
-  .rules li,.rules li:nth-last-child(2):nth-child(even),.rules li:nth-last-child(3):nth-child(odd){border-bottom-style:dashed}
+  .rules li:nth-last-child(2):nth-child(odd){border-bottom:1px dashed var(--rule)}
   .rules li:last-child:nth-child(odd){flex-direction:row;align-items:flex-start;gap:1.5rem;text-align:left}
   .rules li:last-child:nth-child(odd) span{flex:0 0 2.6rem;text-align:right}
-  .rules li:last-child{border-bottom:0}
   .aboard{grid-template-columns:1fr}
   .aboard-head{grid-column:auto}
   .frame{grid-row:auto;min-height:460px}

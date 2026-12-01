@@ -26,6 +26,8 @@ def test_home_states_what_makes_it_exclusive(client: Any) -> None:
     assert "no como el Kailua" in html
     assert "50 pies" in html
     assert "10 viradas" in html
+    assert "clubes de élite" in html
+    assert "Aclaración necesaria" not in html
 
 
 def test_home_links_to_the_configured_whatsapp(client: Any) -> None:
