@@ -52,7 +52,6 @@
     </div>
   </div>
   <a class="cue" href="#reglamento" aria-label="Seguir al reglamento"><span></span></a>
-  <p class="slot-note">Fondo: foto de Lucila al timón, velero grande, luz dorada</p>
   {{ marks.swell("hero-swell") }}
 </header>
 
@@ -125,10 +124,10 @@
       <div class="rope rise" style="--i:5"></div>
       <p class="rise" style="--i:6">Velas nuevas, cubierta impecable, cabos adujados y la mesa siempre servida.</p>
     </div>
-    <figure class="frame rise" style="--i:2">{{ marks.boat(plan=True) }}<figcaption>Foto: velas desplegadas, tensas, nuevas</figcaption></figure>
+    <figure class="frame rise" style="--i:2">{{ marks.boat(plan=True) }}<figcaption>Plano vélico</figcaption></figure>
     <div class="portholes">
-      <div class="rise" style="--i:7">{{ marks.porthole("Foto: mate y chipa en la bañera") }}</div>
-      <div class="rise porthole-b" style="--i:9">{{ marks.porthole("Foto: cabos adujados, cubierta impecable") }}</div>
+      <div class="rise" style="--i:7">{{ marks.porthole("velero-dia.webp", "Velero navegando a vela con buen viento") }}<p class="porthole-label">De día</p></div>
+      <div class="rise porthole-b" style="--i:9">{{ marks.porthole("velero-noche.webp", "Velero fondeado bajo la Vía Láctea") }}<p class="porthole-label">De noche</p></div>
     </div>
   </section>
 
@@ -208,12 +207,10 @@
 
   <section class="quote reveal" data-live>
     <div class="rope rope-wide"></div>
+    <img class="quote-photo" src="{{ url_for('static', filename='img/atardecer-2000.webp') }}" srcset="{{ url_for('static', filename='img/atardecer-1000.webp') }} 1000w, {{ url_for('static', filename='img/atardecer-2000.webp') }} 2000w" sizes="100vw" alt="Goleta navegando al atardecer" width="2000" height="1333" loading="lazy" decoding="async">
     <div class="quote-inner">
       <blockquote><span class="line" style="--i:1"><span>“Sin chipa</span></span><span class="line" style="--i:3"><span>no se larga amarra.”</span></span></blockquote>
-      <div class="quote-boat">{{ marks.boat() }}</div>
     </div>
-    {{ marks.swell("quote-swell") }}
-    <p class="slot-note">Fondo: foto del velero navegando al atardecer, toma amplia</p>
     <div class="rope rope-wide"></div>
   </section>
 </main>

@@ -129,7 +129,11 @@ def settle(page: Any) -> None:
     the two pages that need it.
     """
     page.add_style_tag(content=_STILL)
-    landed = page.evaluate("""() => {
+    landed = page.evaluate("""async () => {
+        // The photos are lazy, and a full-page shot never scrolls to them:
+        // without this they would be captured as empty boxes, or half loaded.
+        document.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+        await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
         // A full-page shot never scrolls, so a section below the fold would
         // be captured in its waiting state: hidden, undrawn, needles at rest.
         document.querySelectorAll('.reveal, .reveal-hero')
