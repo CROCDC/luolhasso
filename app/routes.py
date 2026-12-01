@@ -1,5 +1,6 @@
 """All routes for the Lucila Olhasso site."""
 
+from typing import NamedTuple
 from urllib.parse import quote
 
 from flask import Flask, Response, jsonify, render_template, send_from_directory
@@ -27,23 +28,42 @@ REQUIREMENTS: list[tuple[str, str]] = [
     ("Mucha comida a bordo", "Chipa obligatorio. Mate, y otras bebidas bien surtidas."),
 ]
 
+
+class Sign(NamedTuple):
+    """One sign on the wheel and what Lucila makes of it."""
+
+    name: str
+    slug: str
+    status: str
+    dates: str
+    line: str
+
+
 #: The wheel as drawn, clockwise from the top, where Lucila's own sign sits.
 #: "out" are the signs popular astrology sets against Cancer: its two squares
 #: (Aries, Libra) and the fire and air signs opposite its temperament.
-ZODIAC: list[tuple[str, str, str]] = [
-    ("Cáncer", "cancer", "own"),
-    ("Leo", "leo", ""),
-    ("Virgo", "virgo", ""),
-    ("Libra", "libra", "out"),
-    ("Escorpio", "escorpio", ""),
-    ("Sagitario", "sagitario", "out"),
-    ("Capricornio", "capricornio", ""),
-    ("Acuario", "acuario", "out"),
-    ("Piscis", "piscis", ""),
-    ("Aries", "aries", "out"),
-    ("Tauro", "tauro", ""),
-    ("Géminis", "geminis", ""),
+ZODIAC: list[Sign] = [
+    Sign("Cáncer", "cancer", "own", "21 jun – 22 jul",
+         "Signo de agua, como ella. Trato preferencial."),
+    Sign("Leo", "leo", "", "23 jul – 22 ago", "Puede posar en proa, mientras no tape la vela."),
+    Sign("Virgo", "virgo", "", "23 ago – 22 sep", "Aduja los cabos sin que nadie se lo pida."),
+    Sign("Libra", "libra", "out", "23 sep – 22 oct", "Todavía está decidiendo si viene."),
+    Sign("Escorpio", "escorpio", "", "23 oct – 21 nov", "Signo de agua: es de la casa."),
+    Sign("Sagitario", "sagitario", "out", "22 nov – 21 dic", "Promete mucho y trae poca chipa."),
+    Sign("Capricornio", "capricornio", "", "22 dic – 19 ene", "Llega puntual a la amarra."),
+    Sign("Acuario", "acuario", "out", "20 ene – 18 feb", "Querría rediseñar la maniobra."),
+    Sign("Piscis", "piscis", "", "19 feb – 20 mar", "Signo de agua: nada que explicar."),
+    Sign("Aries", "aries", "out", "21 mar – 19 abr", "Demasiado apuro para solo diez viradas."),
+    Sign("Tauro", "tauro", "", "20 abr – 20 may", "Entiende de comida a bordo."),
+    Sign("Géminis", "geminis", "", "21 may – 20 jun", "Conversa por dos y ceba mate."),
 ]
+
+#: What the checker announces for each status.
+VERDICTS: dict[str, str] = {
+    "own": "El signo de Lucila",
+    "out": "No embarca",
+    "": "Bienvenido a bordo",
+}
 
 _ROMAN = ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
 
@@ -74,6 +94,7 @@ def register_routes(app: Flask) -> None:
             "index.html",
             requirements=REQUIREMENTS,
             zodiac=ZODIAC,
+            verdicts=VERDICTS,
             whatsapp=whatsapp_url(app.config["WHATSAPP_NUMBER"]),
         )
 

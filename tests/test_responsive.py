@@ -37,3 +37,27 @@ def test_sections_reveal_on_scroll(live_server: str, browser_instance: Browser) 
             "document.querySelector('#reservar').classList.contains('is-visible')")
     finally:
         page.close()
+
+
+def test_picking_a_sign_turns_the_wheel_and_gives_the_verdict(
+        live_server: str, browser_instance: Browser) -> None:
+    page = browser_instance.new_page(viewport={"width": 1280, "height": 720})
+    try:
+        page.goto(live_server, wait_until="networkidle")
+        # text_content, not inner_text: the title is upper-cased by the
+        # stylesheet and inner_text would return it that way.
+        verdict = page.locator(".verdict")
+        assert "El signo de Lucila" in verdict.text_content()
+
+        page.locator(".chip", has_text="Aries").click()
+        assert "No embarca" in verdict.text_content()
+        assert "is-out" in verdict.get_attribute("class")
+        # Aries sits three places before Cáncer, so the ring turns a quarter.
+        turn = page.locator(".astro").evaluate("node => node.style.getPropertyValue('--turn')")
+        assert turn == "90deg"
+
+        page.locator(".chip", has_text="Piscis").click()
+        assert "Bienvenido a bordo" in verdict.text_content()
+        assert page.locator(".chip[aria-pressed=true]").text_content().strip() == "Piscis"
+    finally:
+        page.close()

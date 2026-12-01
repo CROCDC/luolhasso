@@ -7,7 +7,8 @@ from urllib.parse import parse_qs, urlparse
 
 from flask import url_for
 
-from app.routes import REQUIREMENTS, WHATSAPP_MESSAGE, ZODIAC, roman, whatsapp_url
+from app.routes import (REQUIREMENTS, VERDICTS, WHATSAPP_MESSAGE, ZODIAC, roman,
+                        whatsapp_url)
 
 
 def test_home_renders_every_requirement(client: Any) -> None:
@@ -33,14 +34,17 @@ def test_home_states_what_makes_it_exclusive(client: Any) -> None:
 def test_home_shows_her_sign_and_names_every_excluded_one(client: Any) -> None:
     html = client.get("/").get_data(as_text=True)
     assert "6 de julio" in html
-    assert [name for name, _, status in ZODIAC if status == "own"] == ["Cáncer"]
+    assert [sign.name for sign in ZODIAC if sign.status == "own"] == ["Cáncer"]
     rule = dict(REQUIREMENTS)["Signo compatible"]
-    excluded = [name for name, _, status in ZODIAC if status == "out"]
+    excluded = [sign.name for sign in ZODIAC if sign.status == "out"]
     assert len(excluded) == 4
     for name in excluded:
         assert name in rule
-    for name, _, _ in ZODIAC:
-        assert name in html
+    for sign in ZODIAC:
+        assert sign.name in html
+        assert sign.dates in html
+        assert sign.line in html
+    assert set(VERDICTS) == {sign.status for sign in ZODIAC}
 
 
 def test_home_links_to_the_configured_whatsapp(client: Any) -> None:

@@ -29,6 +29,42 @@
   }, { rootMargin: '80px 0px' });
   live.forEach((node) => pacer.observe(node));
 
+  // The zodiac checker: picking a sign turns the ring until it sits under
+  // the index, and the card says whether that sign boards.
+  const astro = document.querySelector('.astro');
+  const verdict = document.querySelector('.verdict');
+  if (astro && verdict) {
+    const chips = [...document.querySelectorAll('.chip')];
+    const wedges = [...astro.querySelectorAll('.astro-wedge')];
+    let turn = 0;
+    const pick = (index) => {
+      const chip = chips.find((node) => Number(node.dataset.index) === index);
+      if (!chip) return;
+      // Turn the short way round: from Géminis to Leo is two steps back
+      // over the top, not ten steps forward.
+      const delta = ((-index * 30 - turn) % 360 + 540) % 360 - 180;
+      turn += delta;
+      astro.style.setProperty('--turn', `${turn}deg`);
+      chips.forEach((node) => node.setAttribute('aria-pressed', String(node === chip)));
+      chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      wedges.forEach((node) => node.classList.toggle('is-picked', Number(node.dataset.index) === index));
+      const { slug, status, name, dates, title, line } = chip.dataset;
+      verdict.classList.remove('is-own', 'is-out', 'is-swap');
+      if (status) verdict.classList.add(`is-${status}`);
+      verdict.querySelector('use').setAttribute('href', `#z-${slug}`);
+      verdict.querySelector('.verdict-name b').textContent = name;
+      verdict.querySelector('.verdict-name span').textContent = dates;
+      verdict.querySelector('.verdict-title').textContent = title;
+      verdict.querySelector('.verdict-line').textContent = line;
+      // Reading a layout property between the two class changes is what
+      // makes the entrance animation run again for the new sign.
+      void verdict.offsetWidth;
+      verdict.classList.add('is-swap');
+    };
+    chips.forEach((node) => node.addEventListener('click', () => pick(Number(node.dataset.index))));
+    wedges.forEach((node) => node.addEventListener('click', () => pick(Number(node.dataset.index))));
+  }
+
   const hero = document.querySelector('.hero');
   const dock = document.querySelector('.dock');
   if (!hero) return;

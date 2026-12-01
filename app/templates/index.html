@@ -134,12 +134,14 @@
 
   <section class="astral reveal" id="carta-astral" data-live>
     {{ marks.sky() }}
+    {{ marks.glyph_defs() }}
     <div class="astral-inner">
       <div class="astral-text">
+        {{ marks.crux() }}
         <p class="eyebrow rise"><b>04</b> Carta astral</p>
         <h2><span class="line" style="--i:1"><span>Las estrellas</span></span><span class="line" style="--i:3"><span>también opinan.</span></span></h2>
         <div class="rope rise" style="--i:5"></div>
-        <p class="rise" style="--i:6">Antes del GPS se navegaba mirando el cielo, y Lucila lo sigue mirando. Nació un <strong>6 de julio</strong>: es de Cáncer, signo de agua regido por la Luna, la misma que mueve las mareas. La tripulación se elige con la carta astral en la mano.</p>
+        <p class="rise" style="--i:6">Antes del GPS se navegaba mirando el cielo: la Cruz del Sur marcaba el rumbo. Lucila lo sigue mirando, y también le pregunta por la tripulación. Nació un <strong>6 de julio</strong>: es de Cáncer, signo de agua regido por la Luna, la misma que mueve las mareas.</p>
         <dl class="astral-card">
           <div class="rise" style="--i:7"><dt>Signo</dt><dd>Cáncer</dd></div>
           <div class="rise" style="--i:8"><dt>Elemento</dt><dd>Agua</dd></div>
@@ -148,12 +150,36 @@
         <div class="astral-out rise" style="--i:10">
           <p>No embarcan</p>
           <ul>
-            {% for name, slug, status in zodiac[9:] + zodiac[:9] if status == "out" %}<li>{{ name }}</li>{% endfor %}
+            {% for sign in zodiac[9:] + zodiac[:9] if sign.status == "out" %}<li>{{ sign.name }}</li>{% endfor %}
           </ul>
         </div>
       </div>
-      <div class="astral-wheel rise" style="--i:3">{{ marks.wheel(zodiac) }}</div>
+
+      <div class="astral-stage">
+        {{ marks.moon("moon-big") }}
+        <div class="rise" style="--i:2">{{ marks.astrolabe(zodiac) }}</div>
+        <div class="verdict is-own rise" style="--i:8" aria-live="polite">
+          <svg class="verdict-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#z-cancer"/></svg>
+          <div>
+            <p class="verdict-name"><b>Cáncer</b><span>21 jun – 22 jul</span></p>
+            <p class="verdict-title">{{ verdicts["own"] }}</p>
+            <p class="verdict-line">{{ zodiac[0].line }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips rise" style="--i:11">
+        <p class="chips-label">¿Y tu signo? Tocalo y mirá si embarcás</p>
+        <div class="chips-grid">
+          {% for sign in zodiac[9:] + zodiac[:9] %}
+          <button class="chip" type="button" aria-pressed="{{ 'true' if sign.status == 'own' else 'false' }}" data-index="{{ zodiac.index(sign) }}" data-slug="{{ sign.slug }}" data-status="{{ sign.status }}" data-name="{{ sign.name }}" data-dates="{{ sign.dates }}" data-title="{{ verdicts[sign.status] }}" data-line="{{ sign.line }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-{{ sign.slug }}"/></svg>{{ sign.name }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
     </div>
+    {{ marks.swell("astral-swell") }}
   </section>
 
   <section id="reservar" class="book reveal">
