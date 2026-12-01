@@ -46,6 +46,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY . .
 
+# Last, so a new commit rebuilds only this layer. The pipeline passes the
+# commit and /health reports it, which is how a deploy is told from a build.
+ARG GIT_SHA=unknown
+ENV GIT_SHA=$GIT_SHA
 ENV FLASK_APP=run.py
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1

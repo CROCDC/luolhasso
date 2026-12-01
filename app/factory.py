@@ -1,6 +1,7 @@
 """Flask application factory for Lucila Olhasso."""
 
 import hashlib
+import mimetypes
 import os
 from functools import lru_cache
 from typing import Any
@@ -17,6 +18,10 @@ load_dotenv()
 compress: Compress = Compress()
 
 _STATIC_CACHE_MAX_AGE = 60 * 60 * 24 * 365
+
+# python:3.12-slim does not know the type, and the fonts went out as
+# application/octet-stream.
+mimetypes.add_type("font/woff2", ".woff2")
 
 # The env var wins, so the number can change without a release.
 _DEFAULT_WHATSAPP = "5491123831707"
@@ -40,6 +45,9 @@ def create_app() -> Flask:
 
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-in-production")
     app.config["WHATSAPP_NUMBER"] = os.getenv("WHATSAPP_NUMBER", _DEFAULT_WHATSAPP)
+    # Baked into the image by the pipeline; the Deploy workflow reads it back
+    # from /health to know which commit production is serving.
+    app.config["GIT_SHA"] = os.getenv("GIT_SHA", "unknown")
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = _STATIC_CACHE_MAX_AGE
 
     # Static files are cached for a year, so their URLs carry a content hash:

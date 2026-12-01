@@ -1,6 +1,17 @@
 pipeline {
   agent any
 
+  // The Pi asks GitHub for new commits on main instead of GitHub calling the
+  // Pi: the repository is public, so this needs no credential on either side,
+  // and a merge is picked up within a couple of minutes.
+  triggers {
+    pollSCM('H/2 * * * *')
+  }
+
+  options {
+    disableConcurrentBuilds()
+  }
+
   environment {
     COMPOSE_FILE = 'docker-compose.yml'
     // Named rather than --rm so the renders can be copied out after it exits.
@@ -35,7 +46,7 @@ pipeline {
     stage('Build') {
       steps {
         script {
-          def buildCmd = "docker compose -f ${COMPOSE_FILE} build"
+          def buildCmd = "docker compose -f ${COMPOSE_FILE} build --build-arg GIT_SHA=${env.GIT_COMMIT}"
           if (env.FORCE_REBUILD == "true") {
             buildCmd += " --no-cache"
           }

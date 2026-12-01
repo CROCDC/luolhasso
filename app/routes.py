@@ -100,7 +100,11 @@ def register_routes(app: Flask) -> None:
 
     @app.get("/health")
     def health() -> Response:
-        return jsonify(status="ok")
+        response = jsonify(status="ok", commit=app.config["GIT_SHA"])
+        # The Deploy workflow polls this through Cloudflare: a cached answer
+        # would name the previous commit for as long as it lived.
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     # Browsers ask for this path whatever the page declares; without the
     # route each visit would render the whole 404 page for it.
