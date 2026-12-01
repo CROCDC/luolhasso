@@ -5,7 +5,9 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from app.routes import REQUIREMENTS, WHATSAPP_MESSAGE, whatsapp_url
+from flask import url_for
+
+from app.routes import REQUIREMENTS, WHATSAPP_MESSAGE, roman, whatsapp_url
 
 
 def test_home_renders_every_requirement(client: Any) -> None:
@@ -23,6 +25,7 @@ def test_home_states_what_makes_it_exclusive(client: Any) -> None:
     assert "Chipa obligatorio" in html
     assert "no como el Kailua" in html
     assert "50 pies" in html
+    assert "10 viradas" in html
 
 
 def test_home_links_to_the_configured_whatsapp(client: Any) -> None:
@@ -59,3 +62,14 @@ def test_default_number_when_env_is_unset(monkeypatch: Any) -> None:
     from app.factory import _DEFAULT_WHATSAPP, create_app
 
     assert create_app().config["WHATSAPP_NUMBER"] == _DEFAULT_WHATSAPP
+
+
+def test_articles_are_numbered_in_roman() -> None:
+    assert [roman(n) for n in (1, 4, 7, 9, 14)] == ["I", "IV", "VII", "IX", "XIV"]
+
+
+def test_only_existing_static_files_get_a_version(app_instance: Any) -> None:
+    with app_instance.test_request_context():
+        assert "?v=" in url_for("static", filename="css/style.css")
+        assert "?v=" not in url_for("static", filename="css/missing.css")
+        assert url_for("health") == "/health"

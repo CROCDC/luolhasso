@@ -1,49 +1,126 @@
 {% extends "base.html" %}
+{% import "_marks.html" as marks %}
 {% block body %}
 <header class="hero">
-  <div class="hero-img ph" data-ph="Foto principal: Lucila al timón, velero grande, luz dorada"></div>
-  <div class="hero-text reveal-hero">
-    <p class="kicker">Navegante · Río de la Plata</p>
-    <h1>Lucila Olhasso</h1>
-    <p class="lead">Navegaciones privadas, a bordo de lo mejor.<br>Agenda exclusiva a partir de 2027.</p>
-    <a class="btn" href="#reservar">Solicitar un turno</a>
+  <svg class="hero-chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width=".6" opacity=".55">
+      <path d="M360 0V900M720 0V900M1080 0V900M0 300H1440M0 600H1440"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M-40 170C210 250 390 80 640 130S1000 250 1480 100"/>
+      <path d="M-40 250C200 320 380 150 620 210S980 330 1480 180" stroke-dasharray="2 7"/>
+      <path d="M-40 620C160 520 360 690 620 600S1040 430 1480 520" stroke-dasharray="2 7"/>
+      <path d="M-40 700C180 610 380 760 640 680S1080 520 1480 610"/>
+      <path d="M-40 765C200 685 400 825 660 750S1100 595 1480 685"/>
+      <path d="M-40 835C220 765 420 885 680 820S1120 675 1480 760"/>
+    </g>
+    <g class="soundings" fill="currentColor">
+      <text x="150" y="330">3,6</text><text x="470" y="420">4,2</text><text x="250" y="520">5</text>
+      <text x="820" y="380">6,4</text><text x="640" y="290">4,8</text><text x="1010" y="470">7,1</text>
+      <text x="1240" y="330">5,5</text><text x="930" y="250">3,9</text><text x="520" y="555">6</text>
+      <text x="1180" y="560">8,2</text><text x="90" y="460">2,8</text><text x="1330" y="440">6,7</text>
+      <text x="368" y="24">58°30′ O</text><text x="728" y="24">58°20′ O</text><text x="1088" y="24">58°10′ O</text>
+    </g>
+  </svg>
+  {{ marks.compass("hero-compass") }}
+
+  <div class="topbar">
+    {{ marks.monogram() }}
+    <p class="coords">34°36′ S <span>·</span> 58°22′ O</p>
   </div>
+
+  <div class="hero-text reveal-hero">
+    <p class="kicker">Navegante <span>·</span> Río de la Plata</p>
+    <h1>Lucila <em>Olhasso</em></h1>
+    <p class="lead">Navegaciones privadas, a bordo de lo mejor.<br>Agenda exclusiva a partir de 2027.</p>
+    <div class="hero-actions">
+      <a class="btn btn-brass" href="#reservar">Solicitar un turno</a>
+      <a class="link" href="#reglamento">Leer el reglamento</a>
+    </div>
+  </div>
+  <p class="slot-note">Fondo: foto de Lucila al timón, velero grande, luz dorada</p>
 </header>
+
+<div class="strip">
+  <p>Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp</p>
+</div>
 
 <main>
   <section class="intro reveal">
-    <p class="eyebrow">Exclusividad</p>
-    <h2>Pocas fechas. Ninguna concesión.</h2>
-    <p>La agenda de Lucila está muy apretada: los turnos abren recién <strong>a partir de 2027</strong> y se otorgan solo a quienes cumplan, sin excepciones, cada uno de los requisitos de a bordo.</p>
+    <div class="intro-text">
+      <p class="eyebrow">{{ marks.star() }} Exclusividad</p>
+      <h2>Pocas fechas.<br>Ninguna concesión.</h2>
+      <div class="rope"></div>
+      <p>La agenda de Lucila está muy apretada: los turnos abren recién <strong>a partir de 2027</strong> y se otorgan solo a quienes cumplan, sin excepciones, cada uno de los requisitos de a bordo.</p>
+    </div>
+    <div class="intro-year" aria-hidden="true">
+      <span>Agenda abierta<br>a partir de</span>
+      <b>2027</b>
+    </div>
   </section>
 
-  <section class="gallery reveal">
-    <div class="ph tall" data-ph="Foto: velas desplegadas, tensas, nuevas"></div>
-    <div class="ph" data-ph="Foto: mate y chipa en la bañera"></div>
-    <div class="ph" data-ph="Foto: cabos adujados, cubierta impecable"></div>
+  <section class="rules-wrap" id="reglamento">
+    <div class="rules reveal">
+      <header class="rules-head">
+        {{ marks.anchor() }}
+        <p class="eyebrow">Reglamento de a bordo</p>
+        <h2>Condiciones de embarque</h2>
+        <p class="rules-sub">Se cumplen todas, o no se zarpa.</p>
+        <div class="rope"></div>
+      </header>
+      <ol>
+        {% for title, detail in requirements %}
+        <li><span>{{ loop.index | roman }}</span><div><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <footer class="rules-foot">
+        <p class="signature">Lucila Olhasso<span>Navegante</span></p>
+        {{ marks.seal() }}
+      </footer>
+    </div>
   </section>
 
-  <section class="reqs reveal" id="requisitos">
-    <p class="eyebrow">Requisitos</p>
-    <h2>Condiciones para navegar con Lucila</h2>
-    <ol>
-      {% for title, detail in requirements %}
-      <li><span>{{ "%02d" % loop.index }}</span><div><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
-      {% endfor %}
-    </ol>
+  <section class="aboard reveal">
+    <div class="aboard-head">
+      <p class="eyebrow">{{ marks.star() }} A bordo</p>
+      <h2>Así se navega<br>con Lucila</h2>
+      <div class="rope"></div>
+      <p>Velas nuevas, cubierta impecable, cabos adujados y la mesa siempre servida.</p>
+    </div>
+    <figure class="frame"><figcaption>Foto: velas desplegadas, tensas, nuevas</figcaption></figure>
+    <div class="portholes">
+      {{ marks.porthole("Foto: mate y chipa en la bañera") }}
+      {{ marks.porthole("Foto: cabos adujados, cubierta impecable", "porthole-b") }}
+    </div>
   </section>
 
   <section class="quote">
-    <div class="ph wide" data-ph="Foto: velero navegando al atardecer, toma amplia"></div>
+    <div class="rope rope-wide"></div>
     <blockquote>“Sin chipa no se larga amarra.”</blockquote>
+    <p class="slot-note">Fondo: foto del velero navegando al atardecer, toma amplia</p>
+    <div class="rope rope-wide"></div>
   </section>
 
   <section id="reservar" class="book reveal">
-    <p class="eyebrow">Reservas</p>
-    <h2>Solicitá tu turno</h2>
-    <p>Las reservas se gestionan únicamente por WhatsApp. Contá el barco, la eslora, la fecha deseada y qué chipa vas a llevar. Cada solicitud se evalúa en forma personal.</p>
-    <a class="btn btn-wa" href="{{ whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-    <p class="fine">Turnos disponibles desde enero de 2027 · Cupos muy limitados</p>
+    <div class="ticket">
+      <div class="ticket-main">
+        <p class="eyebrow">{{ marks.star() }} Solicitud de embarque</p>
+        <h2>Solicitá tu turno</h2>
+        <p>Las reservas se gestionan únicamente por WhatsApp. Cada solicitud se evalúa en forma personal.</p>
+        <dl>
+          <div><dt>Barco</dt><dd>nombre y modelo</dd></div>
+          <div><dt>Eslora</dt><dd>50 pies o más</dd></div>
+          <div><dt>Fecha deseada</dt><dd>desde 2027</dd></div>
+          <div><dt>Chipa</dt><dd>obligatorio</dd></div>
+        </dl>
+      </div>
+      <div class="ticket-stub">
+        <p class="stub-label">Temporada</p>
+        <p class="stub-year">2027</p>
+        <a class="btn btn-brass" href="{{ whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <p class="fine">Cupos muy limitados</p>
+      </div>
+    </div>
   </section>
 </main>
 {% endblock %}

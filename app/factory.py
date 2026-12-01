@@ -1,6 +1,9 @@
 """Flask application factory for Lucila Olhasso."""
 
+import hashlib
 import os
+from functools import lru_cache
+from typing import Any
 
 from dotenv import load_dotenv
 from flask import Flask
@@ -19,6 +22,15 @@ _STATIC_CACHE_MAX_AGE = 60 * 60 * 24 * 365
 _DEFAULT_WHATSAPP = "5491123831707"
 
 
+@lru_cache(maxsize=None)
+def _asset_version(path: str) -> str | None:
+    """Short content hash of a static file, or None when it does not exist."""
+    if not os.path.isfile(path):
+        return None
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()[:10]
+
+
 def create_app() -> Flask:
     """Create and configure the Flask application instance."""
     app = Flask(__name__, template_folder="templates", static_folder="static")
@@ -29,6 +41,16 @@ def create_app() -> Flask:
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-in-production")
     app.config["WHATSAPP_NUMBER"] = os.getenv("WHATSAPP_NUMBER", _DEFAULT_WHATSAPP)
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = _STATIC_CACHE_MAX_AGE
+
+    # Static files are cached for a year, so their URLs carry a content hash:
+    # without it a returning visitor keeps the stylesheet of the last deploy.
+    @app.url_defaults
+    def version_static(endpoint: str, values: dict[str, Any]) -> None:
+        if endpoint != "static" or "filename" not in values:
+            return
+        version = _asset_version(os.path.join(app.static_folder or "", values["filename"]))
+        if version:
+            values["v"] = version
 
     compress.init_app(app)
     register_routes(app)

@@ -11,6 +11,8 @@ app/
   routes.py         # register_routes(app); requirements list and WhatsApp link
   templates/        # Jinja2: base, index, 404
   static/css|js|img # img/ holds the photos once they arrive
+  static/fonts      # self-hosted Cormorant Garamond and Jost (OFL), so every
+                    # renderer draws the same type
 tests/
   test_http_endpoints.py  # every route through the test client
   test_responsive.py      # every page x viewport: overflow + visual baseline

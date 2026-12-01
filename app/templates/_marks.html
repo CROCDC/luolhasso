@@ -1,0 +1,77 @@
+{% macro compass(cls="") %}
+<svg class="compass {{ cls }}" viewBox="0 0 400 400" aria-hidden="true">
+  <g fill="none" stroke="currentColor">
+    <circle cx="200" cy="200" r="196" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="184" stroke-width=".6"/>
+    <circle cx="200" cy="200" r="150" stroke-width=".6"/>
+    <circle cx="200" cy="200" r="145" stroke-width=".3"/>
+    {% for i in range(72) %}
+    <line x1="200" y1="4" x2="200" y2="{{ 24 if i % 3 == 0 else 16 }}" stroke-width="{{ 1 if i % 3 == 0 else 0.5 }}" transform="rotate({{ i * 5 }} 200 200)"/>
+    {% endfor %}
+  </g>
+  {% for length, half, start, step in [(66, 9, 22.5, 45), (104, 17, 45, 90), (142, 24, 0, 90)] %}
+  {% for i in range((360 / step) | int) %}
+  <g transform="rotate({{ start + i * step }} 200 200)" stroke="currentColor" stroke-width=".8" stroke-linejoin="round">
+    <path d="M200 {{ 200 - length }} L200 200 L{{ 200 - half }} {{ 200 - half }}Z" fill="currentColor"/>
+    <path class="compass-shade" d="M200 {{ 200 - length }} L200 200 L{{ 200 + half }} {{ 200 - half }}Z"/>
+  </g>
+  {% endfor %}
+  {% endfor %}
+  <g class="compass-letters" fill="currentColor" text-anchor="middle">
+    <text x="200" y="42">N</text>
+    <text x="367" y="206">E</text>
+    <text x="200" y="371">S</text>
+    <text x="33" y="206">O</text>
+  </g>
+  <g class="compass-needle" stroke="currentColor" fill="none">
+    <line x1="200" y1="52" x2="200" y2="348" stroke-width=".8"/>
+    <circle cx="200" cy="200" r="5" stroke-width="1"/>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro anchor(cls="") %}
+<svg class="anchor {{ cls }}" viewBox="0 0 48 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="8" r="5"/>
+  <path d="M24 13V52M14 22H34M5 34C5 46 14 52 24 52C34 52 43 46 43 34M5 34L1 41M5 34L11 38M43 34L47 41M43 34L37 38"/>
+</svg>
+{% endmacro %}
+
+{% macro star() %}
+<svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0L9.6 6.4L16 8L9.6 9.6L8 16L6.4 9.6L0 8L6.4 6.4Z"/></svg>
+{% endmacro %}
+
+{% macro monogram() %}
+<svg class="monogram" viewBox="0 0 64 64" role="img" aria-label="Lucila Olhasso">
+  <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width=".5"/>
+  <text x="32" y="41" text-anchor="middle" fill="currentColor">LO</text>
+</svg>
+{% endmacro %}
+
+{% macro porthole(label, cls="") %}
+<figure class="porthole {{ cls }}">
+  <div class="porthole-glass"><figcaption>{{ label }}</figcaption></div>
+  <svg class="porthole-bolts" viewBox="0 0 200 200" aria-hidden="true">
+    {% for i in range(8) %}
+    <circle cx="100" cy="5.5" r="1.9" transform="rotate({{ 22.5 + i * 45 }} 100 100)"/>
+    {% endfor %}
+  </svg>
+</figure>
+{% endmacro %}
+
+{% macro seal() %}
+<svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+  <defs><path id="seal-ring" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1 -116 0"/></defs>
+  <g fill="none" stroke="currentColor">
+    <circle cx="80" cy="80" r="76" stroke-width="2"/>
+    <circle cx="80" cy="80" r="71" stroke-width=".6"/>
+    <circle cx="80" cy="80" r="46" stroke-width=".6"/>
+  </g>
+  <text fill="currentColor"><textPath href="#seal-ring" startOffset="0" textLength="358">LUCILA OLHASSO · NAVEGANTE · TEMPORADA 2027 ·</textPath></text>
+  <g transform="translate(58 49) scale(.92)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="8" r="5"/>
+    <path d="M24 13V52M14 22H34M5 34C5 46 14 52 24 52C34 52 43 46 43 34M5 34L1 41M5 34L11 38M43 34L47 41M43 34L37 38"/>
+  </g>
+</svg>
+{% endmacro %}

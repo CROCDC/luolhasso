@@ -19,8 +19,22 @@ REQUIREMENTS: list[tuple[str, str]] = [
     ("Velas al 100%", "Nada de velas viejas, estiradas ni remendadas."),
     ("Cabos en excelente estado", "Sin deshilachados, sin nudos misteriosos, sin cocas."),
     ("Maniobras claras y sencillas", "Cada maniobra se explica antes y se ejecuta sin gritos."),
+    ("Máximo 10 viradas por salida",
+     "Ni una más: acá se viene a navegar, no a esforzarse de más."),
     ("Mucha comida a bordo", "Chipa obligatorio. Mate, y otras bebidas bien surtidas."),
 ]
+
+_ROMAN = ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
+
+
+def roman(number: int) -> str:
+    """Roman numeral for an article of the on-board rules."""
+    numeral = ""
+    for value, symbol in _ROMAN:
+        while number >= value:
+            numeral += symbol
+            number -= value
+    return numeral
 
 
 def whatsapp_url(number: str) -> str:
@@ -31,6 +45,7 @@ def whatsapp_url(number: str) -> str:
 
 def register_routes(app: Flask) -> None:
     """Attach every route to the app."""
+    app.jinja_env.filters["roman"] = roman
 
     @app.get("/")
     def index() -> str:

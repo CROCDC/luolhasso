@@ -1,10 +1,12 @@
 {% extends "base.html" %}
+{% import "_marks.html" as marks %}
 {% block title %}Fuera de rumbo — Lucila Olhasso{% endblock %}
 {% block body %}
 <main class="lost">
-  <p class="eyebrow">404</p>
-  <h2>Fuera de rumbo</h2>
-  <p>Esta página no está en la carta.</p>
-  <a class="btn btn-dark" href="/">Volver a puerto</a>
+  {{ marks.compass("lost-compass") }}
+  <p class="eyebrow">Error 404</p>
+  <h1>Fuera de rumbo</h1>
+  <p class="lead">Esta página no está en la carta.</p>
+  <a class="btn btn-brass" href="/">Volver a puerto</a>
 </main>
 {% endblock %}
