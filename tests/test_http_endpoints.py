@@ -98,6 +98,22 @@ def test_link_preview_is_absolute_and_its_image_exists(client: Any, app_instance
     assert response.mimetype == "image/jpeg"
 
 
+def test_link_preview_carries_what_whatsapp_and_twitter_read(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    for tag in ('property="og:site_name"', 'property="og:image:secure_url"',
+                'property="og:image:type" content="image/jpeg"',
+                'name="twitter:card" content="summary_large_image"',
+                'name="twitter:image"', 'name="twitter:title"'):
+        assert tag in html, tag
+
+
+def test_every_page_credits_next_tech(client: Any) -> None:
+    for path in ("/", "/no-existe"):
+        html = client.get(path).get_data(as_text=True)
+        assert "<nexttech-footer></nexttech-footer>" in html
+        assert 'src="https://nexttech.com.ar/static/js/nexttechFooter.js" defer' in html
+
+
 def test_every_response_carries_the_hardening_headers(client: Any) -> None:
     for path in ("/", "/health", "/no-existe", "/static/css/style.css"):
         headers = client.get(path).headers

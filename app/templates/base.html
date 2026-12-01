@@ -7,15 +7,21 @@
 <meta name="description" content="Navegá con Lucila Olhasso. Agenda exclusiva a partir de 2027. Reservas solo por WhatsApp.">
 <meta name="theme-color" content="#07131f">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="{{ site_url }}/">
 <meta property="og:title" content="Lucila Olhasso — Navegante">
 <meta property="og:description" content="Navegaciones privadas en el Río de la Plata. Agenda exclusiva a partir de 2027.">
-<meta property="og:url" content="{{ site_url }}/">
 <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='img/og.jpg') }}">
+<meta property="og:image:secure_url" content="{{ site_url }}{{ url_for('static', filename='img/og.jpg') }}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lucila Olhasso, navegante. Rosa de los vientos sobre una carta náutica.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Lucila Olhasso">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lucila Olhasso — Navegante">
+<meta name="twitter:description" content="Navegaciones privadas en el Río de la Plata. Agenda exclusiva a partir de 2027.">
+<meta name="twitter:image" content="{{ site_url }}{{ url_for('static', filename='img/og.jpg') }}">
 <link rel="canonical" href="{{ site_url }}/">
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
 <script>document.documentElement.classList.add("js")</script>
@@ -37,7 +43,9 @@
     {{ marks.flags() }}
     <p>Código internacional de señales: <span>C · H · I · P · A</span></p>
   </div>
+  <nexttech-footer></nexttech-footer>
 </footer>
 <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+<script src="https://nexttech.com.ar/static/js/nexttechFooter.js" defer></script>
 </body>
 </html>
