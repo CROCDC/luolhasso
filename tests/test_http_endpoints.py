@@ -1,0 +1,101 @@
+"""Every route, happy and error paths, through the test client."""
+
+from __future__ import annotations
+
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from flask import url_for
+
+from app.routes import (REQUIREMENTS, VERDICTS, WHATSAPP_MESSAGE, ZODIAC, roman,
+                        whatsapp_url)
+
+
+def test_home_renders_every_requirement(client: Any) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    for title, detail in REQUIREMENTS:
+        assert title in html
+        assert detail in html
+
+
+def test_home_states_what_makes_it_exclusive(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    assert "a partir de 2027" in html
+    assert "Chipa obligatorio" in html
+    assert "no como el Kailua" in html
+    assert "50 pies" in html
+    assert "10 viradas" in html
+    assert "clubes de élite" in html
+    assert "Aclaración necesaria" not in html
+
+
+def test_home_shows_her_sign_and_names_every_excluded_one(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    assert "6 de julio" in html
+    assert [sign.name for sign in ZODIAC if sign.status == "own"] == ["Cáncer"]
+    rule = dict(REQUIREMENTS)["Signo compatible"]
+    excluded = [sign.name for sign in ZODIAC if sign.status == "out"]
+    assert len(excluded) == 4
+    for name in excluded:
+        assert name in rule
+    for sign in ZODIAC:
+        assert sign.name in html
+        assert sign.dates in html
+        assert sign.line in html
+    assert set(VERDICTS) == {sign.status for sign in ZODIAC}
+
+
+def test_home_links_to_the_configured_whatsapp(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    assert "https://wa.me/5491155550000?text=" in html
+
+
+def test_health(client: Any) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_favicon_is_the_svg_mark(client: Any) -> None:
+    response = client.get("/favicon.ico")
+    assert response.status_code == 200
+    assert response.mimetype == "image/svg+xml"
+    assert b"<svg" in response.get_data()
+
+
+def test_unknown_path_is_a_styled_404(client: Any) -> None:
+    response = client.get("/no-existe")
+    assert response.status_code == 404
+    assert "Fuera de rumbo" in response.get_data(as_text=True)
+
+
+def test_static_assets_are_served(client: Any) -> None:
+    for path in ("/static/css/style.css", "/static/js/main.js"):
+        assert client.get(path).status_code == 200
+
+
+def test_whatsapp_url_keeps_only_digits_and_the_message() -> None:
+    url = urlparse(whatsapp_url("+54 (9) 11-1234"))
+    assert url.netloc == "wa.me"
+    assert url.path == "/549111234"
+    assert parse_qs(url.query)["text"] == [WHATSAPP_MESSAGE]
+
+
+def test_default_number_when_env_is_unset(monkeypatch: Any) -> None:
+    monkeypatch.delenv("WHATSAPP_NUMBER", raising=False)
+    from app.factory import _DEFAULT_WHATSAPP, create_app
+
+    assert create_app().config["WHATSAPP_NUMBER"] == _DEFAULT_WHATSAPP
+
+
+def test_articles_are_numbered_in_roman() -> None:
+    assert [roman(n) for n in (1, 4, 7, 9, 14)] == ["I", "IV", "VII", "IX", "XIV"]
+
+
+def test_only_existing_static_files_get_a_version(app_instance: Any) -> None:
+    with app_instance.test_request_context():
+        assert "?v=" in url_for("static", filename="css/style.css")
+        assert "?v=" not in url_for("static", filename="css/missing.css")
+        assert url_for("health") == "/health"

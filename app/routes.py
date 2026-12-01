@@ -1,0 +1,114 @@
+"""All routes for the Lucila Olhasso site."""
+
+from typing import NamedTuple
+from urllib.parse import quote
+
+from flask import Flask, Response, jsonify, render_template, send_from_directory
+
+#: Pre-filled so every request arrives with what Lucila needs to decide on it.
+WHATSAPP_MESSAGE = (
+    "Hola Lucila, quisiera solicitar un turno para navegar en 2027.\n"
+    "Barco: \nEslora (pies): \nFecha deseada: \nSigno: \nChipa que llevo: "
+)
+
+#: Single source for the requirements list, so the page and the tests agree.
+REQUIREMENTS: list[tuple[str, str]] = [
+    ("Velero de 50 pies en adelante", "Ni un pie menos."),
+    ("Barco impecable",
+     "Limpio de proa a popa, por dentro y por fuera: no como el Kailua."),
+    ("Velas al 100%", "Nada de velas viejas, estiradas ni remendadas."),
+    ("Cabos en excelente estado", "Sin deshilachados, sin nudos misteriosos, sin cocas."),
+    ("Maniobras claras y sencillas", "Cada maniobra se explica antes y se ejecuta sin gritos."),
+    ("Máximo 10 viradas por salida",
+     "Ni una más: acá se viene a navegar, no a esforzarse de más."),
+    ("Solo clubes de élite",
+     "YCA o Náutico San Isidro. No voy a clubes de pobres como el Buchardo."),
+    ("Signo compatible",
+     "Lucila es de Cáncer. Aries, Libra, Sagitario y Acuario no embarcan."),
+    ("Mucha comida a bordo", "Chipa obligatorio. Mate, y otras bebidas bien surtidas."),
+]
+
+
+class Sign(NamedTuple):
+    """One sign on the wheel and what Lucila makes of it."""
+
+    name: str
+    slug: str
+    status: str
+    dates: str
+    line: str
+
+
+#: The wheel as drawn, clockwise from the top, where Lucila's own sign sits.
+#: "out" are the signs popular astrology sets against Cancer: its two squares
+#: (Aries, Libra) and the fire and air signs opposite its temperament.
+ZODIAC: list[Sign] = [
+    Sign("Cáncer", "cancer", "own", "21 jun – 22 jul",
+         "Signo de agua, como ella. Trato preferencial."),
+    Sign("Leo", "leo", "", "23 jul – 22 ago", "Puede posar en proa, mientras no tape la vela."),
+    Sign("Virgo", "virgo", "", "23 ago – 22 sep", "Aduja los cabos sin que nadie se lo pida."),
+    Sign("Libra", "libra", "out", "23 sep – 22 oct", "Todavía está decidiendo si viene."),
+    Sign("Escorpio", "escorpio", "", "23 oct – 21 nov", "Signo de agua: es de la casa."),
+    Sign("Sagitario", "sagitario", "out", "22 nov – 21 dic", "Promete mucho y trae poca chipa."),
+    Sign("Capricornio", "capricornio", "", "22 dic – 19 ene", "Llega puntual a la amarra."),
+    Sign("Acuario", "acuario", "out", "20 ene – 18 feb", "Querría rediseñar la maniobra."),
+    Sign("Piscis", "piscis", "", "19 feb – 20 mar", "Signo de agua: nada que explicar."),
+    Sign("Aries", "aries", "out", "21 mar – 19 abr", "Demasiado apuro para solo diez viradas."),
+    Sign("Tauro", "tauro", "", "20 abr – 20 may", "Entiende de comida a bordo."),
+    Sign("Géminis", "geminis", "", "21 may – 20 jun", "Conversa por dos y ceba mate."),
+]
+
+#: What the checker announces for each status.
+VERDICTS: dict[str, str] = {
+    "own": "El signo de Lucila",
+    "out": "No embarca",
+    "": "Bienvenido a bordo",
+}
+
+_ROMAN = ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
+
+
+def roman(number: int) -> str:
+    """Roman numeral for an article of the on-board rules."""
+    numeral = ""
+    for value, symbol in _ROMAN:
+        while number >= value:
+            numeral += symbol
+            number -= value
+    return numeral
+
+
+def whatsapp_url(number: str) -> str:
+    """wa.me link with the booking message already typed."""
+    digits = "".join(ch for ch in number if ch.isdigit())
+    return f"https://wa.me/{digits}?text={quote(WHATSAPP_MESSAGE)}"
+
+
+def register_routes(app: Flask) -> None:
+    """Attach every route to the app."""
+    app.jinja_env.filters["roman"] = roman
+
+    @app.get("/")
+    def index() -> str:
+        return render_template(
+            "index.html",
+            requirements=REQUIREMENTS,
+            zodiac=ZODIAC,
+            verdicts=VERDICTS,
+            whatsapp=whatsapp_url(app.config["WHATSAPP_NUMBER"]),
+        )
+
+    @app.get("/health")
+    def health() -> Response:
+        return jsonify(status="ok")
+
+    # Browsers ask for this path whatever the page declares; without the
+    # route each visit would render the whole 404 page for it.
+    @app.get("/favicon.ico")
+    def favicon() -> Response:
+        return send_from_directory(app.static_folder or "", "img/favicon.svg",
+                                   mimetype="image/svg+xml")
+
+    @app.errorhandler(404)
+    def not_found(_: Exception) -> tuple[str, int]:
+        return render_template("404.html"), 404

@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% import "_marks.html" as marks %}
+{% block body %}
+<div class="route" aria-hidden="true">
+  <span class="route-boat"><svg viewBox="0 0 24 24"><path d="M12 2L20 17H12ZM10.5 6L10.5 17H4.5ZM2.5 19H21.5L18.5 22.5H5.5Z" fill="currentColor"/></svg></span>
+</div>
+<nav class="dock" aria-label="Principal">
+  <a class="dock-brand" href="#inicio" aria-label="Inicio">{{ marks.monogram() }}<span>Lucila Olhasso</span></a>
+  <div class="dock-links">
+    <a href="#reglamento">Reglamento</a>
+    <a href="#a-bordo">A bordo</a>
+    <a href="#carta-astral">Carta astral</a>
+    <a href="#reservar">Reservas</a>
+  </div>
+  <a class="btn btn-brass btn-small" href="#reservar">Solicitar turno</a>
+</nav>
+
+<header class="hero reveal-hero" id="inicio" data-live>
+  <svg class="hero-chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width=".6" opacity=".55">
+      <path d="M360 0V900M720 0V900M1080 0V900M0 300H1440M0 600H1440"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path class="ink" pathLength="1" style="--i:2" d="M-40 170C210 250 390 80 640 130S1000 250 1480 100"/>
+      <path d="M-40 250C200 320 380 150 620 210S980 330 1480 180" stroke-dasharray="2 7"/>
+      <path d="M-40 620C160 520 360 690 620 600S1040 430 1480 520" stroke-dasharray="2 7"/>
+      <path class="ink" pathLength="1" style="--i:4" d="M-40 700C180 610 380 760 640 680S1080 520 1480 610"/>
+      <path class="ink" pathLength="1" style="--i:6" d="M-40 765C200 685 400 825 660 750S1100 595 1480 685"/>
+    </g>
+    <g class="soundings" fill="currentColor">
+      <text x="150" y="330">3,6</text><text x="470" y="420">4,2</text><text x="250" y="520">5</text>
+      <text x="820" y="380">6,4</text><text x="640" y="290">4,8</text><text x="1010" y="470">7,1</text>
+      <text x="1240" y="330">5,5</text><text x="930" y="250">3,9</text><text x="520" y="555">6</text>
+      <text x="1180" y="560">8,2</text><text x="90" y="460">2,8</text><text x="1330" y="440">6,7</text>
+      <text x="368" y="24">58°30′ O</text><text x="728" y="24">58°20′ O</text><text x="1088" y="24">58°10′ O</text>
+    </g>
+  </svg>
+  <div class="hero-compass"><div class="hero-compass-turn">{{ marks.compass() }}</div></div>
+
+  <div class="topbar rise">
+    {{ marks.monogram() }}
+    <p class="coords">34°36′ S <span>·</span> 58°22′ O</p>
+  </div>
+
+  <div class="hero-text">
+    <p class="kicker rise" style="--i:1">Navegante <span>·</span> Río de la Plata</p>
+    <h1><span class="line" style="--i:2"><span>Lucila</span></span><span class="line line-in" style="--i:4"><em>Olhasso</em></span></h1>
+    <p class="lead rise" style="--i:8">Navegaciones privadas, a bordo de lo mejor.<br>Agenda exclusiva a partir de 2027.</p>
+    <div class="hero-actions rise" style="--i:10">
+      <a class="btn btn-brass" href="#reservar">Solicitar un turno</a>
+      <a class="link" href="#reglamento">Leer el reglamento</a>
+    </div>
+  </div>
+  <a class="cue" href="#reglamento" aria-label="Seguir al reglamento"><span></span></a>
+  <p class="slot-note">Fondo: foto de Lucila al timón, velero grande, luz dorada</p>
+  {{ marks.swell("hero-swell") }}
+</header>
+
+<div class="strip" data-live>
+  <div class="strip-track">
+    {% for copy in range(2) %}
+    <p{% if copy %} aria-hidden="true"{% endif %}>
+      {% for repeat in range(2) %}
+      Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }} Aries, Libra, Sagitario y Acuario, abstenerse {{ marks.star() }}
+      {% endfor %}
+    </p>
+    {% endfor %}
+  </div>
+</div>
+
+<main>
+  <section class="intro reveal">
+    <div class="intro-text">
+      <p class="eyebrow rise"><b>01</b> Exclusividad</p>
+      <h2><span class="line" style="--i:1"><span>Pocas fechas.</span></span><span class="line" style="--i:3"><span>Ninguna concesión.</span></span></h2>
+      <div class="rope rise" style="--i:5"></div>
+      <p class="dropcap rise" style="--i:6">La agenda de Lucila está muy apretada: los turnos abren recién <strong>a partir de 2027</strong> y se otorgan solo a quienes cumplan, sin excepciones, cada uno de los requisitos de a bordo.</p>
+    </div>
+    <aside class="agenda">
+      <p class="agenda-label rise" style="--i:2">Agenda abierta a partir de</p>
+      <p class="agenda-year" aria-label="2027">
+        {% for digit in "2027" %}<span class="line" style="--i:{{ 3 + loop.index0 * 1.5 }}"><span>{{ digit }}</span></span>{% endfor %}
+      </p>
+      <ul class="agenda-log">
+        <li class="is-closed rise" style="--i:9"><span>2026</span><i></i><em>Sin fechas</em></li>
+        <li class="is-open rise" style="--i:10"><span>2027</span><i></i><em>Solicitudes abiertas</em></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="rules-wrap" id="reglamento">
+    <div class="rules reveal">
+      <header class="rules-head">
+        <div class="rise">{{ marks.anchor() }}</div>
+        <p class="eyebrow rise" style="--i:1"><b>02</b> Reglamento de a bordo</p>
+        <h2><span class="line" style="--i:2"><span>Condiciones de embarque</span></span></h2>
+        <p class="rules-sub rise" style="--i:4">Se cumplen todas, o no se zarpa.</p>
+        <div class="rope rise" style="--i:5"></div>
+      </header>
+      <ol>
+        {% for title, detail in requirements %}
+        <li class="rise" style="--i:{{ 5 + loop.index }}"><span>{{ loop.index | roman }}</span><div><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <footer class="rules-foot">
+        <p class="signature"><b>Lucila Olhasso</b><span>Navegante</span></p>
+        {{ marks.seal() }}
+      </footer>
+    </div>
+
+    <div class="gauges reveal">
+      <p class="eyebrow rise">Instrumentos de control</p>
+      <div class="gauges-row">
+        {{ marks.gauge("ESLORA · PIES", "Eslora mínima", "50 pies", ["30", "40", "50", "60", "70"], 0.56, 0, 0.5) }}
+        {{ marks.gauge("VIRADAS", "Por salida", "máx. 10", ["0", "2", "4", "6", "8", "10", "12"], 0.82, 0.8333, 1) }}
+        {{ marks.gauge("CHIPA", "Nivel a bordo", "lleno", ["0", "¼", "½", "¾", "1"], 0.97, 0, 0.25) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="aboard reveal" id="a-bordo" data-live>
+    <div class="aboard-head">
+      <p class="eyebrow rise"><b>03</b> A bordo</p>
+      <h2><span class="line" style="--i:1"><span>Así se navega</span></span><span class="line" style="--i:3"><span>con Lucila</span></span></h2>
+      <div class="rope rise" style="--i:5"></div>
+      <p class="rise" style="--i:6">Velas nuevas, cubierta impecable, cabos adujados y la mesa siempre servida.</p>
+    </div>
+    <figure class="frame rise" style="--i:2">{{ marks.boat(plan=True) }}<figcaption>Foto: velas desplegadas, tensas, nuevas</figcaption></figure>
+    <div class="portholes">
+      <div class="rise" style="--i:7">{{ marks.porthole("Foto: mate y chipa en la bañera") }}</div>
+      <div class="rise porthole-b" style="--i:9">{{ marks.porthole("Foto: cabos adujados, cubierta impecable") }}</div>
+    </div>
+  </section>
+
+  <section class="astral reveal" id="carta-astral" data-live>
+    {{ marks.sky() }}
+    {{ marks.glyph_defs() }}
+    <div class="astral-inner">
+      <div class="astral-text">
+        {{ marks.crux() }}
+        <p class="eyebrow rise"><b>04</b> Carta astral</p>
+        <h2><span class="line" style="--i:1"><span>Las estrellas</span></span><span class="line" style="--i:3"><span>también opinan.</span></span></h2>
+        <div class="rope rise" style="--i:5"></div>
+        <p class="rise" style="--i:6">Antes del GPS se navegaba mirando el cielo: la Cruz del Sur marcaba el rumbo. Lucila lo sigue mirando, y también le pregunta por la tripulación. Nació un <strong>6 de julio</strong>: es de Cáncer, signo de agua regido por la Luna, la misma que mueve las mareas.</p>
+        <dl class="astral-card">
+          <div class="rise" style="--i:7"><dt>Signo</dt><dd>Cáncer</dd></div>
+          <div class="rise" style="--i:8"><dt>Elemento</dt><dd>Agua</dd></div>
+          <div class="rise" style="--i:9"><dt>Regente</dt><dd>la Luna {{ marks.moon() }}</dd></div>
+        </dl>
+        <div class="astral-out rise" style="--i:10">
+          <p>No embarcan</p>
+          <ul>
+            {% for sign in zodiac[9:] + zodiac[:9] if sign.status == "out" %}<li>{{ sign.name }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="astral-stage">
+        {{ marks.moon("moon-big") }}
+        <div class="rise" style="--i:2">{{ marks.astrolabe(zodiac) }}</div>
+        <div class="verdict is-own rise" style="--i:8" aria-live="polite">
+          <svg class="verdict-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#z-cancer"/></svg>
+          <div>
+            <p class="verdict-name"><b>Cáncer</b><span>21 jun – 22 jul</span></p>
+            <p class="verdict-title">{{ verdicts["own"] }}</p>
+            <p class="verdict-line">{{ zodiac[0].line }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips rise" style="--i:11">
+        <p class="chips-label">¿Y tu signo? Tocalo y mirá si embarcás</p>
+        <div class="chips-grid">
+          {% for sign in zodiac[9:] + zodiac[:9] %}
+          <button class="chip" type="button" aria-pressed="{{ 'true' if sign.status == 'own' else 'false' }}" data-index="{{ zodiac.index(sign) }}" data-slug="{{ sign.slug }}" data-status="{{ sign.status }}" data-name="{{ sign.name }}" data-dates="{{ sign.dates }}" data-title="{{ verdicts[sign.status] }}" data-line="{{ sign.line }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-{{ sign.slug }}"/></svg>{{ sign.name }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {{ marks.swell("astral-swell") }}
+  </section>
+
+  <section id="reservar" class="book reveal">
+    <div class="ticket rise">
+      <div class="ticket-main">
+        <p class="eyebrow"><b>05</b> Solicitud de embarque</p>
+        <h2><span class="line" style="--i:2"><span>Solicitá tu turno</span></span></h2>
+        <p class="rise" style="--i:4">Las reservas se gestionan únicamente por WhatsApp. Cada solicitud se evalúa en forma personal.</p>
+        <dl>
+          <div class="rise" style="--i:5"><dt>Barco</dt><dd>nombre y modelo</dd></div>
+          <div class="rise" style="--i:6"><dt>Eslora</dt><dd>50 pies o más</dd></div>
+          <div class="rise" style="--i:7"><dt>Fecha deseada</dt><dd>desde 2027</dd></div>
+          <div class="rise" style="--i:8"><dt>Signo</dt><dd>compatible con Cáncer</dd></div>
+          <div class="rise" style="--i:9"><dt>Chipa</dt><dd>obligatorio</dd></div>
+        </dl>
+      </div>
+      <div class="ticket-stub">
+        <p class="stub-label">Temporada</p>
+        <p class="stub-year">2027</p>
+        <a class="btn btn-brass" href="{{ whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <p class="fine">Cupos muy limitados</p>
+        <div class="stub-code" aria-hidden="true"><i></i><span>LO · 2027 · RDLP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote reveal" data-live>
+    <div class="rope rope-wide"></div>
+    <div class="quote-inner">
+      <blockquote><span class="line" style="--i:1"><span>“Sin chipa</span></span><span class="line" style="--i:3"><span>no se larga amarra.”</span></span></blockquote>
+      <div class="quote-boat">{{ marks.boat() }}</div>
+    </div>
+    {{ marks.swell("quote-swell") }}
+    <p class="slot-note">Fondo: foto del velero navegando al atardecer, toma amplia</p>
+    <div class="rope rope-wide"></div>
+  </section>
+</main>
+{% endblock %}

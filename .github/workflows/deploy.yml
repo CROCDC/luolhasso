@@ -1,0 +1,94 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  JOB_NAME: lucila-olhasso-web-prod
+  JENKINS: https://jenkins.nexttech.com.ar
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # A gated build on the Pi takes ~25 min, plus whatever is queued ahead.
+    timeout-minutes: 75
+    env:
+      JENKINS_USER: ${{ secrets.JENKINS_USER }}
+      JENKINS_PASSWORD: ${{ secrets.JENKINS_PASSWORD }}
+      JENKINS_API_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
+    steps:
+      - name: Trigger Jenkins Build with cookie and crumb
+        run: |
+          if [ -z "$JENKINS_USER" ] || [ -z "$JENKINS_PASSWORD" ] || [ -z "$JENKINS_API_TOKEN" ]; then
+            echo "::error::Missing credentials. Add JENKINS_USER, JENKINS_PASSWORD and JENKINS_API_TOKEN in repo Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          # Save cookie and crumb JSON (env vars avoid newline/special-char issues in secrets)
+          curl -c cookie.txt -s -w "%{http_code}" -o crumb.json \
+            --user "$JENKINS_USER:$JENKINS_PASSWORD" \
+            "$JENKINS/crumbIssuer/api/json" > http_code.txt
+          HTTP_CODE=$(cat http_code.txt)
+          if [ "$HTTP_CODE" != "200" ] || ! head -c1 crumb.json | grep -q '{'; then
+            echo "::error::Jenkins crumb request failed (HTTP $HTTP_CODE). Check URL and credentials. Response: $(head -c 200 crumb.json)"
+            exit 1
+          fi
+          # Extract crumb header with Python
+          CRUMB_HEADER=$(python3 -c "import json; d=json.load(open('crumb.json')); print(d['crumbRequestField'] + ': ' + d['crumb'])")
+          echo "Using header: $CRUMB_HEADER"
+
+          # POST to trigger the job
+          TRIGGER_CODE=$(curl -s -o /dev/null -D trigger_headers.txt -w "%{http_code}" \
+            -b cookie.txt -X POST -H "$CRUMB_HEADER" -H "Content-Type: application/x-www-form-urlencoded" \
+            --data "" "$JENKINS/job/$JOB_NAME/buildWithParameters?token=$JENKINS_API_TOKEN" \
+            --user "$JENKINS_USER:$JENKINS_PASSWORD")
+          if [ "$TRIGGER_CODE" != "201" ]; then
+            echo "::error::Jenkins did not queue the build (HTTP $TRIGGER_CODE)."
+            exit 1
+          fi
+          # Location names Jenkins' configured root URL, which is its LAN
+          # address; only the queue item number is usable from here.
+          QUEUE_ITEM=$(tr -d '\r' < trigger_headers.txt | sed -nE 's|^[Ll]ocation: .*/queue/item/([0-9]+)/?$|\1|p')
+          if [ -z "$QUEUE_ITEM" ]; then
+            echo "::error::Jenkins queued the build but sent no queue item: $(cat trigger_headers.txt)"
+            exit 1
+          fi
+          echo "QUEUE_ITEM=$QUEUE_ITEM" >> "$GITHUB_ENV"
+
+      # Without this the run is green the moment Jenkins is pinged, while the
+      # tests and the deploy are still to come and may well fail. Waiting for
+      # the verdict is what lets anyone read "did it ship" off GitHub.
+      - name: Wait for the Jenkins verdict
+        run: |
+          api() { curl -s -m 60 --user "$JENKINS_USER:$JENKINS_PASSWORD" "$JENKINS/$1" || true; }
+
+          BUILD=""
+          while [ -z "$BUILD" ]; do
+            item=$(api "queue/item/$QUEUE_ITEM/api/json")
+            if printf '%s' "$item" | grep -q '"cancelled":true'; then
+              echo "::error::The queued build was cancelled in Jenkins."
+              exit 1
+            fi
+            BUILD=$(printf '%s' "$item" | python3 -c "import json,sys
+          try: print((json.load(sys.stdin).get('executable') or {}).get('number') or '')
+          except ValueError: print('')")
+            [ -n "$BUILD" ] || sleep 10
+          done
+          echo "Jenkins build #$BUILD: $JENKINS/job/$JOB_NAME/$BUILD/"
+
+          while :; do
+            result=$(api "job/$JOB_NAME/$BUILD/api/json?tree=building,result" | python3 -c "import json,sys
+          try:
+              d = json.load(sys.stdin)
+              print('' if d.get('building') else (d.get('result') or ''))
+          except ValueError: print('')")
+            [ -n "$result" ] && break
+            sleep 30
+          done
+
+          echo "Jenkins build #$BUILD finished: $result" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$result" != "SUCCESS" ]; then
+            echo "::error::Jenkins build #$BUILD is $result, so nothing was deployed. Console: $JENKINS/job/$JOB_NAME/$BUILD/console"
+            exit 1
+          fi
