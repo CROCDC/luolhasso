@@ -98,4 +98,6 @@ def test_only_existing_static_files_get_a_version(app_instance: Any) -> None:
     with app_instance.test_request_context():
         assert "?v=" in url_for("static", filename="css/style.css")
         assert "?v=" not in url_for("static", filename="css/missing.css")
+        font = "fonts/jost-latin-300-normal.woff2"
+        assert url_for("static", filename=font) == f"/static/{font}"
         assert url_for("health") == "/health"

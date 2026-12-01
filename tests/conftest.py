@@ -12,10 +12,15 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
-from playwright.sync_api import Browser, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, sync_playwright
 from werkzeug.serving import make_server
 
 WHATSAPP_NUMBER = "+54 9 11 5555-0000"
+
+#: How long a browser call may take. Playwright's thirty seconds is a fact
+#: about a laptop: the pipeline runs this suite again on the ARM64 Pi, where
+#: the first full-page screenshot of the home page alone ran past it.
+BROWSER_TIMEOUT_MS = float(os.environ.get("LUCILA_BROWSER_TIMEOUT_MS", 180000))
 
 
 def _free_port() -> int:
@@ -60,6 +65,15 @@ def browser_instance() -> Iterator[Browser]:
     # Firefox, as in Kailua: the committed baselines are rendered with it.
     with sync_playwright() as playwright:
         browser = playwright.firefox.launch()
+        opener = browser.new_context
+
+        # Set where contexts are opened, so no test has to remember it.
+        def new_context(**kwargs: Any) -> BrowserContext:
+            context = opener(**kwargs)
+            context.set_default_timeout(BROWSER_TIMEOUT_MS)
+            return context
+
+        browser.new_context = new_context           # type: ignore[method-assign]
         try:
             yield browser
         finally:
