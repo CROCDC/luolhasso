@@ -6,7 +6,7 @@ import pytest
 from playwright.sync_api import Browser
 
 from pages import PUBLIC_PAGES, VIEWPORTS, page_slug
-from visual import check_screenshot
+from visual import check_screenshot, settle
 
 _PAGES = [(page_slug(p), p) for p in PUBLIC_PAGES]
 
@@ -29,21 +29,27 @@ def test_page_responsive(live_server: str, browser_instance: Browser, page_name:
 
 def test_sections_reveal_on_scroll(live_server: str, browser_instance: Browser) -> None:
     # The page starts its sections hidden; if the script broke, they would stay so.
-    page = browser_instance.new_page(viewport={"width": 1280, "height": 720})
+    context = browser_instance.new_context(viewport={"width": 1280, "height": 720})
+    page = context.new_page()
     try:
         page.goto(live_server, wait_until="networkidle")
         page.locator("#reservar").scroll_into_view_if_needed()
         page.wait_for_function(
             "document.querySelector('#reservar').classList.contains('is-visible')")
     finally:
-        page.close()
+        context.close()
 
 
 def test_picking_a_sign_turns_the_wheel_and_gives_the_verdict(
         live_server: str, browser_instance: Browser) -> None:
-    page = browser_instance.new_page(viewport={"width": 1280, "height": 720})
+    context = browser_instance.new_context(viewport={"width": 1280, "height": 720})
+    page = context.new_page()
     try:
         page.goto(live_server, wait_until="networkidle")
+        # The chips rise into place when their section is revealed. On the Pi
+        # a click aimed while they were still moving landed beside the chip,
+        # so the page is brought to rest first.
+        settle(page)
         # text_content, not inner_text: the title is upper-cased by the
         # stylesheet and inner_text would return it that way.
         verdict = page.locator(".verdict")
@@ -60,4 +66,4 @@ def test_picking_a_sign_turns_the_wheel_and_gives_the_verdict(
         assert "Bienvenido a bordo" in verdict.text_content()
         assert page.locator(".chip[aria-pressed=true]").text_content().strip() == "Piscis"
     finally:
-        page.close()
+        context.close()

@@ -48,6 +48,10 @@ def create_app() -> Flask:
     def version_static(endpoint: str, values: dict[str, Any]) -> None:
         if endpoint != "static" or "filename" not in values:
             return
+        # The stylesheet names the fonts by their bare path, so a versioned
+        # preload would be a second URL and the browser would fetch each twice.
+        if values["filename"].startswith("fonts/"):
+            return
         version = _asset_version(os.path.join(app.static_folder or "", values["filename"]))
         if version:
             values["v"] = version
