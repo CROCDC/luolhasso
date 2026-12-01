@@ -5,7 +5,7 @@ name: Gate
 # Dockerfile. GitHub's runners are amd64 and the Pi is ARM64; that moves pixels
 # by at most two levels of 255, under the tolerance in tests/visual.py.
 #
-# It is also how a session without docker gets the linux baseline rendered. A
+# It is also how a machine without docker gets the linux baseline rendered. A
 # head commit whose message carries UPDATE_SCREENSHOTS makes this run rewrite
 # the shots that moved and commit them back to the branch. It is opt-in on
 # purpose: rewriting on every red run would make the visual gate a recorder of

@@ -17,7 +17,7 @@ tests/
   test_http_endpoints.py  # every route through the test client
   test_responsive.py      # every page x viewport: overflow + visual baseline
   visual.py               # baseline comparison, copied from Kailua
-  screenshots/linux/      # baseline rendered in the app image (see CLAUDE.md)
+  screenshots/linux/      # baseline rendered in the app image (see below)
 scripts/gate.sh           # what the Gate workflow and Jenkins both run
 ```
 
@@ -49,8 +49,33 @@ scripts/gate.sh           # what the Gate workflow and Jenkins both run
 | `WHATSAPP_NUMBER` | Booking number, any format; digits kept  |
 | `SECRET_KEY`      | Flask secret                             |
 
-## Deploy
+## Writing
 
-PR to `main` → **Gate** (`scripts/gate.sh` in the image) → merge → **Deploy**
-triggers the Jenkins job `lucila-olhasso-web-prod`, which builds, reruns the
-gate and `docker compose up -d` behind nginx-proxy on port 7003.
+- Code, comments and `.md` files are in English; the site's copy is Spanish.
+- Comments explain *why*, not *what*. No comments in `.html` or `.css` files.
+- Commit messages carry no tool or co-author trailers. Never `git push --force`.
+- Plans live in `/plans/` (gitignored), never in `docs/`.
+
+## Shipping to production
+
+1. Work on a branch and open a pull request to `main`.
+2. The **Gate** workflow runs `scripts/gate.sh` in the app image. GitHub Free
+   does not enforce checks, so never merge on a red or pending Gate.
+3. Merging runs **Deploy**, which triggers the Jenkins job
+   `lucila-olhasso-web-prod` and waits for it. Jenkins builds the image, runs
+   the gate again on the Pi and `docker compose up -d` behind nginx-proxy on
+   port 7003. Green means the Pi deployed; red means nothing shipped and the
+   site still runs the previous image.
+4. Never deploy by hand on the Pi. If the pipeline is broken, fix the pipeline.
+
+## Visual baselines
+
+The gate compares every page against `tests/screenshots/linux/`, which only
+the app image can render. Do not commit a render made with a local browser.
+
+- With docker: `make screenshots-ci`.
+- Without docker: push the UI change; a red Gate uploads the new renders as
+  the `renders-that-differ` artifact. If the change is intended, push a commit
+  whose message contains `UPDATE_SCREENSHOTS`. That run rewrites only the
+  shots that moved, re-checks them and commits them to the branch as
+  `github-actions[bot]`. Pull before pushing again.

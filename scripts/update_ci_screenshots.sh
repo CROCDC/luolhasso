@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # Rewrite tests/screenshots/linux/, the baseline the pipeline compares against.
 # Rendered in the app image, because only its fonts and Firefox match the
-# pipeline's. A session without docker gets the same render from the Gate
+# pipeline's. A machine without docker gets the same render from the Gate
 # workflow instead: a commit whose message carries UPDATE_SCREENSHOTS.
 set -eu
 
