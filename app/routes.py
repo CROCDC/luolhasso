@@ -25,7 +25,7 @@ REQUIREMENTS: list[tuple[str, str]] = [
      "YCA o Náutico San Isidro. No voy a clubes de pobres como el Buchardo."),
     ("Signo compatible",
      "Lucila es de Cáncer. Aries, Libra, Sagitario y Acuario no embarcan."),
-    ("Mucha comida a bordo", "Chipa obligatorio. Mate, y otras bebidas bien surtidas."),
+    ("Mucha comida a bordo", "Chipa obligatorio. Mate y otras bebidas, bien surtidas."),
 ]
 
 

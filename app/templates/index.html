@@ -55,17 +55,15 @@
   {{ marks.swell("hero-swell") }}
 </header>
 
-<div class="strip" data-live>
+<aside class="strip" aria-label="Condiciones en breve" data-live>
   <div class="strip-track">
-    {% for copy in range(2) %}
+    {% for copy in range(4) %}
     <p{% if copy %} aria-hidden="true"{% endif %}>
-      {% for repeat in range(2) %}
       Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }} Aries, Libra, Sagitario y Acuario, abstenerse {{ marks.star() }}
-      {% endfor %}
     </p>
     {% endfor %}
   </div>
-</div>
+</aside>
 
 <main>
   <section class="intro reveal">

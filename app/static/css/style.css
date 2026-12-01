@@ -145,6 +145,7 @@ a:focus-visible{outline:2px solid var(--brass-hi);outline-offset:4px}
 .hero{
   position:relative;
   min-height:100vh;
+  min-height:100svh;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -603,7 +604,7 @@ symbol path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:r
 .ticket dl{margin-top:2.4rem}
 .ticket dl div{display:flex;align-items:baseline;gap:.8rem;padding:.75rem 0}
 .ticket dt{font:400 .72rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--brass-lo);white-space:nowrap}
-.ticket dd{flex:1;display:flex;align-items:baseline;gap:.8rem;font:italic 400 1.35rem/1.2 var(--serif)}
+.ticket dd{flex:1;display:flex;align-items:baseline;gap:.8rem;font:italic 400 1.35rem/1.2 var(--serif);text-align:right}
 .ticket dd::before{content:"";flex:1;border-bottom:1px dotted var(--brass-lo);transform:translateY(-.25em)}
 .ticket-stub{
   position:relative;
@@ -633,11 +634,13 @@ symbol path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:r
 .footer-line{font-size:.64rem;line-height:2;color:rgba(194,160,100,.8)}
 .footer-flags{margin-top:2.8rem}
 .flags{width:172px;height:28px}
-.footer-flags p{font-size:.56rem;letter-spacing:.24em;line-height:2;color:rgba(194,160,100,.6);margin-top:.9rem}
+.footer-flags span{white-space:nowrap}
+.footer-flags p{font-size:.62rem;letter-spacing:.22em;line-height:2;color:rgba(194,160,100,.92);margin-top:.9rem}
 
 .lost{
   position:relative;
   min-height:100vh;
+  min-height:100svh;
   display:grid;
   place-content:center;
   justify-items:center;
@@ -772,6 +775,8 @@ symbol path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:r
   .gauge figcaption b{font-size:1.7rem}
   .porthole-b{margin-top:3rem}
   .ticket dd{font-size:1.2rem}
+  .ticket-stub{padding-left:1.1rem;padding-right:1.1rem}
+  .ticket-stub .btn{white-space:nowrap;letter-spacing:.14em;padding-left:1.1rem;padding-right:1.1rem}
   .astral-card{gap:1.4rem 2.2rem}
   .astral-card dd,.astral-out li{font-size:1.45rem}
   .chips-label{line-height:1.7}
