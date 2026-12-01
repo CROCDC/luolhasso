@@ -560,7 +560,9 @@ section{padding:8rem var(--gutter)}
   .kicker{letter-spacing:.24em}
   .line-in{padding-left:.35em}
   .hero-actions{gap:1.6rem}
-  .eyebrow{letter-spacing:.26em}
+  .eyebrow{font-size:.66rem;letter-spacing:.2em}
+  .eyebrow b{margin-right:.8em}
+  .eyebrow b::after{width:1.4rem;margin-left:.8em}
   .rules{padding-left:1.5rem;padding-right:1.5rem}
   .rules li,.rules li:last-child:nth-child(odd){gap:1rem}
   .rules li span,.rules li:last-child:nth-child(odd) span{flex-basis:2rem}
