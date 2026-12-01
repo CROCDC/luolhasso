@@ -19,9 +19,10 @@ compress: Compress = Compress()
 
 _STATIC_CACHE_MAX_AGE = 60 * 60 * 24 * 365
 
-# python:3.12-slim does not know the type, and the fonts went out as
-# application/octet-stream.
+# python:3.12-slim ships no mime.types, so without these the fonts and the
+# photos go out as application/octet-stream.
 mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("image/webp", ".webp")
 
 # The env var wins, so the number can change without a release.
 _DEFAULT_WHATSAPP = "5491123831707"
