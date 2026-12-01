@@ -85,8 +85,13 @@ MAX_CHANGED = 0.0005
 #: today's date, and every one of these went red the following morning for a
 #: change nobody made. Masking the element rather than skipping the page keeps
 #: the layout under comparison — the grey rectangle still moves if the row does.
+#:
+#: ``nexttech-footer`` is the one thing on the page this repository does not
+#: serve: the credit is drawn by a script from nexttech.com.ar. Its box is
+#: reserved in the stylesheet, so the layout is compared either way, but what
+#: is drawn inside belongs to another site and may change without a commit here.
 DYNAMIC = ["#exam-clock", ".admin-card-sub", "#exam-progress", ".exam-choice",
-           ".admin-link-input", ".admin-when"]
+           ".admin-link-input", ".admin-when", "nexttech-footer"]
 
 #: Animation caught mid-flight is the other source of noise: the public pages
 #: fade their sections in on scroll and count numbers up, so two runs of the

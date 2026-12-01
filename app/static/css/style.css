@@ -635,6 +635,7 @@ symbol path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:r
 .footer-flags{margin-top:2.8rem}
 .flags{width:172px;height:28px}
 .footer-flags span{white-space:nowrap}
+nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid rgba(194,160,100,.18);color:rgba(230,211,163,.78)}
 .footer-flags p{font-size:.62rem;letter-spacing:.22em;line-height:2;color:rgba(194,160,100,.92);margin-top:.9rem}
 
 .lost{
