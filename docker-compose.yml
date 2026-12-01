@@ -5,12 +5,12 @@ services:
       context: .
       dockerfile: Dockerfile
     environment:
-      - VIRTUAL_HOST=lucilaolhasso.com.ar
+      - VIRTUAL_HOST=lu.nexttech.com.ar
       - VIRTUAL_PORT=7003
-      - LETSENCRYPT_HOST=lucilaolhasso.com.ar
+      - LETSENCRYPT_HOST=lu.nexttech.com.ar
       - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL:-admin@pantech.solutions}
       - SECRET_KEY=${SECRET_KEY}
-      - WHATSAPP_NUMBER=${WHATSAPP_NUMBER}
+      - WHATSAPP_NUMBER=${WHATSAPP_NUMBER:-5491123831707}
       - FLASK_ENV=production
     expose:
       - "7003"

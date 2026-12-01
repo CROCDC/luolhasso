@@ -15,8 +15,8 @@ compress: Compress = Compress()
 
 _STATIC_CACHE_MAX_AGE = 60 * 60 * 24 * 365
 
-# Placeholder until the owner hands over the real number; the env var wins.
-_DEFAULT_WHATSAPP = "5490000000000"
+# The env var wins, so the number can change without a release.
+_DEFAULT_WHATSAPP = "5491123831707"
 
 
 def create_app() -> Flask:
