@@ -745,9 +745,10 @@ symbol path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:r
   .crux{width:78px;top:-3rem}
   .aboard-head{grid-column:auto}
   .frame{grid-row:auto;min-height:0;aspect-ratio:1/1.06}
-  .quote{min-height:78vh}
-  .quote-photo{object-position:56% 50%}
-  .quote-inner{padding-top:3.2rem}
+  .quote{min-height:58vh}
+  .quote-photo{object-position:59% 50%}
+  .quote-inner{padding-top:2.4rem}
+  .quote blockquote{font-size:clamp(2rem,6.4vw,3.4rem)}
   .ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
   .ticket::before,.ticket::after{display:none}
   .ticket-stub{border-left:0;border-top:2px dashed var(--brass)}
