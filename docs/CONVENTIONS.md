@@ -29,6 +29,19 @@ scripts/gate.sh           # what the Gate workflow and Jenkins both run
 - Frontend: CSS custom properties, IntersectionObserver reveals, no JS
   frameworks. Breakpoints 1024 / 768 / 480 px.
 
+## Motion
+
+- Anything that loops animates `transform` or `opacity` only, and sits in a
+  `[data-live]` section so it pauses while off screen.
+- An entrance is a keyframe animation started by `.is-visible`; the element's
+  base style is its final state. So a page without JavaScript, a visitor with
+  reduced motion and the visual gate (which strips animations) all see the
+  finished page.
+- Scroll-linked effects use CSS scroll timelines behind `@supports`; there is
+  no scroll listener.
+- `tests/visual.py` marks every `.reveal` visible before a shot, because a
+  full-page screenshot never scrolls.
+
 ## Configuration
 
 | Variable          | Purpose                                  |

@@ -130,6 +130,10 @@ def settle(page: Any) -> None:
     """
     page.add_style_tag(content=_STILL)
     landed = page.evaluate("""() => {
+        // A full-page shot never scrolls, so a section below the fold would
+        // be captured in its waiting state: hidden, undrawn, needles at rest.
+        document.querySelectorAll('.reveal, .reveal-hero')
+            .forEach(node => node.classList.add('is-visible'));
         const counters = document.querySelectorAll('[data-target]');
         counters.forEach(node => { node.textContent = node.dataset.target; });
         return counters.length;

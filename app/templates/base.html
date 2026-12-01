@@ -6,17 +6,25 @@
 <title>{% block title %}Lucila Olhasso — Navegante{% endblock %}</title>
 <meta name="description" content="Navegá con Lucila Olhasso. Agenda exclusiva a partir de 2027. Reservas solo por WhatsApp.">
 <meta name="theme-color" content="#07131f">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="{{ url_for('static', filename='fonts/cormorant-garamond-latin-300-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/cormorant-garamond-latin-400-italic.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/jost-latin-300-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 {% import "_marks.html" as marks %}
 {% block body %}{% endblock %}
-<footer class="footer">
-  {{ marks.monogram() }}
-  <p class="footer-name">Lucila Olhasso</p>
-  <p class="footer-line">Navegante · Río de la Plata · 34°36′ S 58°22′ O</p>
+<footer class="footer reveal" data-live>
+  {{ marks.swell("footer-swell") }}
+  <p class="footer-wish rise">Buenos vientos.</p>
+  <div class="rise" style="--i:1">{{ marks.monogram() }}</div>
+  <p class="footer-name rise" style="--i:2">Lucila Olhasso</p>
+  <p class="footer-line rise" style="--i:3">Navegante · Río de la Plata · 34°36′ S 58°22′ O</p>
+  <div class="footer-flags rise" style="--i:4">
+    {{ marks.flags() }}
+    <p>Código internacional de señales: C · H · I · P · A</p>
+  </div>
 </footer>
 <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>

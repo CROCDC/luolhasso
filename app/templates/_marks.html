@@ -1,33 +1,38 @@
 {% macro compass(cls="") %}
-<svg class="compass {{ cls }}" viewBox="0 0 400 400" aria-hidden="true">
-  <g fill="none" stroke="currentColor">
-    <circle cx="200" cy="200" r="196" stroke-width="1.5"/>
-    <circle cx="200" cy="200" r="184" stroke-width=".6"/>
-    <circle cx="200" cy="200" r="150" stroke-width=".6"/>
-    <circle cx="200" cy="200" r="145" stroke-width=".3"/>
-    {% for i in range(72) %}
-    <line x1="200" y1="4" x2="200" y2="{{ 24 if i % 3 == 0 else 16 }}" stroke-width="{{ 1 if i % 3 == 0 else 0.5 }}" transform="rotate({{ i * 5 }} 200 200)"/>
+<div class="compass {{ cls }}" aria-hidden="true">
+  <svg class="compass-card" viewBox="0 0 400 400">
+    <g fill="none" stroke="currentColor">
+      <circle cx="200" cy="200" r="196" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="184" stroke-width=".6"/>
+      <circle cx="200" cy="200" r="150" stroke-width=".6"/>
+      <circle cx="200" cy="200" r="145" stroke-width=".3"/>
+      {% for i in range(72) %}
+      <line x1="200" y1="4" x2="200" y2="{{ 24 if i % 3 == 0 else 16 }}" stroke-width="{{ 1 if i % 3 == 0 else 0.5 }}" transform="rotate({{ i * 5 }} 200 200)"/>
+      {% endfor %}
+    </g>
+    {% for length, half, start, step in [(66, 9, 22.5, 45), (104, 17, 45, 90), (142, 24, 0, 90)] %}
+    {% for i in range((360 / step) | int) %}
+    <g transform="rotate({{ start + i * step }} 200 200)" stroke="currentColor" stroke-width=".8" stroke-linejoin="round">
+      <path d="M200 {{ 200 - length }} L200 200 L{{ 200 - half }} {{ 200 - half }}Z" fill="currentColor"/>
+      <path class="compass-shade" d="M200 {{ 200 - length }} L200 200 L{{ 200 + half }} {{ 200 - half }}Z"/>
+    </g>
     {% endfor %}
-  </g>
-  {% for length, half, start, step in [(66, 9, 22.5, 45), (104, 17, 45, 90), (142, 24, 0, 90)] %}
-  {% for i in range((360 / step) | int) %}
-  <g transform="rotate({{ start + i * step }} 200 200)" stroke="currentColor" stroke-width=".8" stroke-linejoin="round">
-    <path d="M200 {{ 200 - length }} L200 200 L{{ 200 - half }} {{ 200 - half }}Z" fill="currentColor"/>
-    <path class="compass-shade" d="M200 {{ 200 - length }} L200 200 L{{ 200 + half }} {{ 200 - half }}Z"/>
-  </g>
-  {% endfor %}
-  {% endfor %}
-  <g class="compass-letters" fill="currentColor" text-anchor="middle">
-    <text x="200" y="42">N</text>
-    <text x="367" y="206">E</text>
-    <text x="200" y="371">S</text>
-    <text x="33" y="206">O</text>
-  </g>
-  <g class="compass-needle" stroke="currentColor" fill="none">
-    <line x1="200" y1="52" x2="200" y2="348" stroke-width=".8"/>
-    <circle cx="200" cy="200" r="5" stroke-width="1"/>
-  </g>
-</svg>
+    {% endfor %}
+    <g class="compass-letters" fill="currentColor" text-anchor="middle">
+      <text x="200" y="42">N</text>
+      <text x="367" y="206">E</text>
+      <text x="200" y="371">S</text>
+      <text x="33" y="206">O</text>
+    </g>
+  </svg>
+  <svg class="compass-needle" viewBox="0 0 400 400">
+    <g stroke="currentColor" fill="none">
+      <line x1="200" y1="52" x2="200" y2="348" stroke-width=".8"/>
+      <path d="M200 52l-4 12h8z" fill="currentColor" stroke="none"/>
+      <circle cx="200" cy="200" r="5" stroke-width="1"/>
+    </g>
+  </svg>
+</div>
 {% endmacro %}
 
 {% macro anchor(cls="") %}
@@ -49,14 +54,50 @@
 </svg>
 {% endmacro %}
 
+{% macro swell(cls="") %}
+<div class="swell {{ cls }}" aria-hidden="true">
+  {% for layer in range(2) %}
+  <svg class="swell-layer" viewBox="0 0 2880 40" preserveAspectRatio="none">
+    <path d="M0 20{% for i in range(24) %}q30 -{{ 13 - layer * 5 }} 60 0t60 0{% endfor %}"/>
+  </svg>
+  {% endfor %}
+</div>
+{% endmacro %}
+
 {% macro porthole(label, cls="") %}
-<figure class="porthole {{ cls }}">
-  <div class="porthole-glass"><figcaption>{{ label }}</figcaption></div>
+<figure class="porthole brass {{ cls }}">
+  <div class="porthole-glass">
+    <div class="porthole-sea"></div>
+    <figcaption>{{ label }}</figcaption>
+  </div>
   <svg class="porthole-bolts" viewBox="0 0 200 200" aria-hidden="true">
     {% for i in range(8) %}
     <circle cx="100" cy="5.5" r="1.9" transform="rotate({{ 22.5 + i * 45 }} 100 100)"/>
     {% endfor %}
   </svg>
+</figure>
+{% endmacro %}
+
+{% macro gauge(title, caption, readout, marks, to, zone_from, zone_to) %}
+{% set step = (24 / (marks | length - 1)) | int %}
+<figure class="gauge">
+  <div class="gauge-bezel brass">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="gauge-track" cx="100" cy="100" r="80" pathLength="360" stroke-dasharray="240 360" transform="rotate(-210 100 100)"/>
+      <circle class="gauge-zone" cx="100" cy="100" r="80" pathLength="360" stroke-dasharray="{{ (zone_to - zone_from) * 240 }} 360" transform="rotate({{ -210 + zone_from * 240 }} 100 100)"/>
+      {% for i in range(25) %}
+      <line class="gauge-tick" x1="100" y1="24" x2="100" y2="{{ 35 if i % step == 0 else 29 }}" stroke-width="{{ 1.4 if i % step == 0 else 0.7 }}" transform="rotate({{ -120 + i * 10 }} 100 100)"/>
+      {% endfor %}
+      {% for mark in marks %}
+      {% set a = -120 + 240 * loop.index0 / (marks | length - 1) %}
+      <g transform="rotate({{ a }} 100 100)"><text class="gauge-mark" x="100" y="48" transform="rotate({{ -a }} 100 48)">{{ mark }}</text></g>
+      {% endfor %}
+      <text class="gauge-title" x="100" y="150">{{ title }}</text>
+      <g class="gauge-needle" style="--to:{{ -120 + 240 * to }}deg"><path d="M100 28L103 106L97 106Z"/></g>
+      <circle class="gauge-cap" cx="100" cy="100" r="6.5"/>
+    </svg>
+  </div>
+  <figcaption><span>{{ caption }}</span><b>{{ readout }}</b></figcaption>
 </figure>
 {% endmacro %}
 
@@ -72,6 +113,51 @@
   <g transform="translate(58 49) scale(.92)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="24" cy="8" r="5"/>
     <path d="M24 13V52M14 22H34M5 34C5 46 14 52 24 52C34 52 43 46 43 34M5 34L1 41M5 34L11 38M43 34L47 41M43 34L37 38"/>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro boat(plan=False) %}
+<svg class="boat" viewBox="0 0 620 530" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ink" pathLength="1" style="--i:0" d="M88 360Q310 374 544 346Q528 380 502 402Q320 438 116 404Z"/>
+  <path class="ink" pathLength="1" style="--i:1" d="M296 356V40"/>
+  <path class="ink" pathLength="1" style="--i:2" d="M296 52Q196 186 118 326L296 318Z"/>
+  <path class="ink" pathLength="1" style="--i:3" d="M313 67L533 337L322 334Q332 204 313 67Z"/>
+  <path class="ink" pathLength="1" style="--i:4" d="M296 46L540 346M296 46L92 358M280 150H312M278 244H314"/>
+  <path class="ink" pathLength="1" style="--i:5" d="M226 164L296 158M180 244L296 238M352 150L378 152M344 250L452 252" stroke-width=".7"/>
+  <path class="ink" pathLength="1" style="--i:5" d="M212 366L232 344L382 342L412 360M250 353h22M290 352h22M330 351h22" stroke-width="1"/>
+  <path class="ink" pathLength="1" style="--i:6" d="M96 349Q310 361 538 335M140 352v9M220 356v9M440 349v9M500 342v9M104 374Q310 388 526 362" stroke-width=".7"/>
+  <path class="ink" pathLength="1" style="--i:6" d="M292 424L286 468Q312 480 340 468L332 422M152 412L148 452L168 452L174 414" stroke-width="1"/>
+  <path class="boat-pennant" d="M296 40V26L320 33Z" fill="currentColor" stroke="none"/>
+  {% if plan %}
+  <path class="ink" pathLength="1" style="--i:8" d="M88 512H544M88 504V520M544 504V520M574 40V360M566 40H582M566 360H582" stroke-width=".7"/>
+  <text class="plan-dim" x="316" y="502">ESLORA · 50 PIES O MÁS</text>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{% macro flags() %}
+<svg class="flags" viewBox="0 0 172 28" role="img" aria-label="CHIPA en el código internacional de señales">
+  <g>
+    <rect x="0" y="0" width="28" height="28" fill="#1d4f91"/>
+    <rect x="0" y="5.6" width="28" height="16.8" fill="#f4eee2"/>
+    <rect x="0" y="11.2" width="28" height="5.6" fill="#b3312b"/>
+  </g>
+  <g transform="translate(36 0)">
+    <rect width="14" height="28" fill="#f4eee2"/>
+    <rect x="14" width="14" height="28" fill="#b3312b"/>
+  </g>
+  <g transform="translate(72 0)">
+    <rect width="28" height="28" fill="#e2b93b"/>
+    <circle cx="14" cy="14" r="6.5" fill="#0d1b2a"/>
+  </g>
+  <g transform="translate(108 0)">
+    <rect width="28" height="28" fill="#1d4f91"/>
+    <rect x="8" y="8" width="12" height="12" fill="#f4eee2"/>
+  </g>
+  <g transform="translate(144 0)">
+    <path d="M0 0H14V28H0Z" fill="#f4eee2"/>
+    <path d="M14 0H28L20 14L28 28H14Z" fill="#1d4f91"/>
   </g>
 </svg>
 {% endmacro %}
