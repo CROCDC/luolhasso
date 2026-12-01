@@ -161,3 +161,92 @@
   </g>
 </svg>
 {% endmacro %}
+
+{% macro spark(x, y, size, cls="") %}
+<path class="{{ cls }}" d="M{{ x }} {{ y - size }}L{{ x + size * 0.2 }} {{ y - size * 0.2 }}L{{ x + size }} {{ y }}L{{ x + size * 0.2 }} {{ y + size * 0.2 }}L{{ x }} {{ y + size }}L{{ x - size * 0.2 }} {{ y + size * 0.2 }}L{{ x - size }} {{ y }}L{{ x - size * 0.2 }} {{ y - size * 0.2 }}Z"/>
+{% endmacro %}
+
+{% macro sky(cls="") %}
+<div class="sky {{ cls }}" aria-hidden="true">
+  {% for layer in range(3) %}
+  <svg class="sky-layer" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+    {% for i in range(26) %}
+    {% set n = layer * 26 + i %}
+    <circle cx="{{ (n * 197 + 53) % 1440 }}" cy="{{ (n * 89 + 17 + layer * 131) % 720 }}" r="{{ 0.5 + (n % 4) * 0.3 }}"/>
+    {% endfor %}
+  </svg>
+  {% endfor %}
+  <span class="sky-streak"></span>
+</div>
+{% endmacro %}
+
+{% macro moon() %}
+<svg class="moon" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M44 6A27 27 0 1 0 44 58A21.5 21.5 0 1 1 44 6Z"/>
+</svg>
+{% endmacro %}
+
+{% macro wheel(zodiac) %}
+{% set glyphs = {
+  "aries": "M5 9C5 4 11 4 12 10V21M19 9C19 4 13 4 12 10",
+  "tauro": "M5 4C6 8.5 9 10 12 10C15 10 18 8.5 19 4M17 15A5 5 0 1 1 7 15A5 5 0 1 1 17 15Z",
+  "geminis": "M6 4C10 6 14 6 18 4M6 20C10 18 14 18 18 20M9 5.5V18.5M15 5.5V18.5",
+  "cancer": "M10 9A2.5 2.5 0 1 1 5 9A2.5 2.5 0 1 1 10 9ZM5 9C5 4.5 14 4 19 7M19 15A2.5 2.5 0 1 1 14 15A2.5 2.5 0 1 1 19 15ZM19 15C19 19.5 10 20 5 17",
+  "leo": "M11 15A3 3 0 1 1 5 15A3 3 0 1 1 11 15ZM11 15C11 10 8 9.5 8 7C8 4 11 3 13.5 4C17 5.5 16 10 15 14C14 18 16 20.5 19 19",
+  "virgo": "M4 6C6 5 7.5 6 7.5 8V19M7.5 8C7.5 5 11.5 5 11.5 8V19M11.5 8C11.5 5 15.5 5 15.5 8V17C15.5 20 18 21 20 19M15.5 12C18.5 10 21 13 19 16C18 17.5 16 19 13.5 21",
+  "libra": "M4 20H20M4 16H9.5C7 13 8.5 8 12 8C15.5 8 17 13 14.5 16H20",
+  "escorpio": "M4 6C6 5 7.5 6 7.5 8V19M7.5 8C7.5 5 11.5 5 11.5 8V19M11.5 8C11.5 5 15.5 5 15.5 8V17C15.5 19.5 17.5 20 20 18M20 18L17 17.6M20 18L19.6 21",
+  "sagitario": "M5 19L19 5M11 5H19V13M7 11L13 17",
+  "capricornio": "M4 6C7 6 8 9 8 12V17M8 12C8 8 13 6 13 11V16C13 21 8 21 9 18M13 16C13 13 19 13 19 16.5C19 20 14 20 13 17",
+  "acuario": "M4 10L7.5 7L11 10L14.5 7L18 10L20 8.5M4 16L7.5 13L11 16L14.5 13L18 16L20 14.5",
+  "piscis": "M6 4C10 8 10 16 6 20M18 4C14 8 14 16 18 20M5 12H19"
+} %}
+<svg class="wheel" viewBox="0 0 440 440" role="img" aria-label="Rueda del zodíaco con Cáncer arriba; Aries, Libra, Sagitario y Acuario marcados como excluidos">
+  <g fill="none" stroke="currentColor">
+    <circle cx="220" cy="220" r="216" stroke-width="1.4"/>
+    <circle cx="220" cy="220" r="208" stroke-width=".5"/>
+    <circle cx="220" cy="220" r="148" stroke-width=".8"/>
+    <circle cx="220" cy="220" r="143" stroke-width=".3"/>
+    {% for i in range(72) %}
+    <line x1="220" y1="4" x2="220" y2="12" stroke-width=".5" transform="rotate({{ i * 5 }} 220 220)"/>
+    {% endfor %}
+    {% for i in range(12) %}
+    <line x1="220" y1="12" x2="220" y2="72" stroke-width=".6" transform="rotate({{ 15 + i * 30 }} 220 220)"/>
+    {% endfor %}
+  </g>
+  {% for name, slug, status in zodiac %}
+  {% set a = loop.index0 * 30 %}
+  {% if status %}
+  <circle class="wheel-wedge wheel-wedge-{{ status }}" cx="220" cy="220" r="178" pathLength="360" stroke-dasharray="30 330" transform="rotate({{ a - 105 }} 220 220)"/>
+  {% endif %}
+  <g class="wheel-sign{% if status %} is-{{ status }}{% endif %}" transform="rotate({{ a }} 220 220)">
+    <g transform="rotate({{ -a }} 220 44)">
+      <path transform="translate(208 20)" d="{{ glyphs[slug] }}"/>
+      <text x="220" y="62">{{ name }}</text>
+      {% if status == "out" %}<line x1="205" y1="47" x2="235" y2="17"/>{% endif %}
+    </g>
+  </g>
+  {% endfor %}
+  <g class="wheel-sky">
+    {% for i in range(30) %}
+    <circle cx="220" cy="{{ 220 - 18 - (i * 41) % 116 }}" r="{{ 0.6 + (i % 3) * 0.3 }}" transform="rotate({{ (i * 137.5) % 360 }} 220 220)"/>
+    {% endfor %}
+  </g>
+  <path class="wheel-lines ink" pathLength="1" style="--i:6" d="M214 128L210 186L220 222L176 296M220 222L296 290"/>
+  <g class="wheel-stars">
+    {{ spark(214, 128, 5) }}
+    {{ spark(210, 186, 5.5) }}
+    {{ spark(220, 222, 6.5) }}
+    {{ spark(176, 296, 6) }}
+    {{ spark(296, 290, 8) }}
+    <circle cx="236" cy="200" r="1"/><circle cx="240" cy="204" r=".8"/><circle cx="233" cy="205" r=".8"/><circle cx="239" cy="197" r=".7"/><circle cx="243" cy="200" r=".6"/>
+  </g>
+  <g class="wheel-names">
+    <text x="306" y="306">Altarf</text>
+    <text x="142" y="312">Acubens</text>
+    <text x="250" y="194">Praesepe</text>
+    <text x="224" y="124">Iota</text>
+  </g>
+  <text class="wheel-caption" x="220" y="342">CÁNCER · 6 DE JULIO</text>
+</svg>
+{% endmacro %}

@@ -9,6 +9,7 @@
   <div class="dock-links">
     <a href="#reglamento">Reglamento</a>
     <a href="#a-bordo">A bordo</a>
+    <a href="#carta-astral">Carta astral</a>
     <a href="#reservar">Reservas</a>
   </div>
   <a class="btn btn-brass btn-small" href="#reservar">Solicitar turno</a>
@@ -60,7 +61,7 @@
     {% for copy in range(2) %}
     <p{% if copy %} aria-hidden="true"{% endif %}>
       {% for repeat in range(2) %}
-      Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }}
+      Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }} Aries, Libra, Sagitario y Acuario, abstenerse {{ marks.star() }}
       {% endfor %}
     </p>
     {% endfor %}
@@ -131,28 +132,42 @@
     </div>
   </section>
 
-  <section class="quote reveal" data-live>
-    <div class="rope rope-wide"></div>
-    <div class="quote-inner">
-      <blockquote><span class="line" style="--i:1"><span>“Sin chipa</span></span><span class="line" style="--i:3"><span>no se larga amarra.”</span></span></blockquote>
-      <div class="quote-boat">{{ marks.boat() }}</div>
+  <section class="astral reveal" id="carta-astral" data-live>
+    {{ marks.sky() }}
+    <div class="astral-inner">
+      <div class="astral-text">
+        <p class="eyebrow rise"><b>04</b> Carta astral</p>
+        <h2><span class="line" style="--i:1"><span>Las estrellas</span></span><span class="line" style="--i:3"><span>también opinan.</span></span></h2>
+        <div class="rope rise" style="--i:5"></div>
+        <p class="rise" style="--i:6">Antes del GPS se navegaba mirando el cielo, y Lucila lo sigue mirando. Nació un <strong>6 de julio</strong>: es de Cáncer, signo de agua regido por la Luna, la misma que mueve las mareas. La tripulación se elige con la carta astral en la mano.</p>
+        <dl class="astral-card">
+          <div class="rise" style="--i:7"><dt>Signo</dt><dd>Cáncer</dd></div>
+          <div class="rise" style="--i:8"><dt>Elemento</dt><dd>Agua</dd></div>
+          <div class="rise" style="--i:9"><dt>Regente</dt><dd>la Luna {{ marks.moon() }}</dd></div>
+        </dl>
+        <div class="astral-out rise" style="--i:10">
+          <p>No embarcan</p>
+          <ul>
+            {% for name, slug, status in zodiac[9:] + zodiac[:9] if status == "out" %}<li>{{ name }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="astral-wheel rise" style="--i:3">{{ marks.wheel(zodiac) }}</div>
     </div>
-    {{ marks.swell("quote-swell") }}
-    <p class="slot-note">Fondo: foto del velero navegando al atardecer, toma amplia</p>
-    <div class="rope rope-wide"></div>
   </section>
 
   <section id="reservar" class="book reveal">
     <div class="ticket rise">
       <div class="ticket-main">
-        <p class="eyebrow"><b>04</b> Solicitud de embarque</p>
+        <p class="eyebrow"><b>05</b> Solicitud de embarque</p>
         <h2><span class="line" style="--i:2"><span>Solicitá tu turno</span></span></h2>
         <p class="rise" style="--i:4">Las reservas se gestionan únicamente por WhatsApp. Cada solicitud se evalúa en forma personal.</p>
         <dl>
           <div class="rise" style="--i:5"><dt>Barco</dt><dd>nombre y modelo</dd></div>
           <div class="rise" style="--i:6"><dt>Eslora</dt><dd>50 pies o más</dd></div>
           <div class="rise" style="--i:7"><dt>Fecha deseada</dt><dd>desde 2027</dd></div>
-          <div class="rise" style="--i:8"><dt>Chipa</dt><dd>obligatorio</dd></div>
+          <div class="rise" style="--i:8"><dt>Signo</dt><dd>compatible con Cáncer</dd></div>
+          <div class="rise" style="--i:9"><dt>Chipa</dt><dd>obligatorio</dd></div>
         </dl>
       </div>
       <div class="ticket-stub">
@@ -163,6 +178,17 @@
         <div class="stub-code" aria-hidden="true"><i></i><span>LO · 2027 · RDLP</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="quote reveal" data-live>
+    <div class="rope rope-wide"></div>
+    <div class="quote-inner">
+      <blockquote><span class="line" style="--i:1"><span>“Sin chipa</span></span><span class="line" style="--i:3"><span>no se larga amarra.”</span></span></blockquote>
+      <div class="quote-boat">{{ marks.boat() }}</div>
+    </div>
+    {{ marks.swell("quote-swell") }}
+    <p class="slot-note">Fondo: foto del velero navegando al atardecer, toma amplia</p>
+    <div class="rope rope-wide"></div>
   </section>
 </main>
 {% endblock %}

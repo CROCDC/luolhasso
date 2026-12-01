@@ -370,6 +370,66 @@ section{padding:8rem var(--gutter)}
 .porthole figcaption{position:relative}
 .porthole-bolts{position:absolute;inset:0;width:100%;height:100%;fill:#6b5120}
 
+.astral{
+  position:relative;
+  overflow:hidden;
+  color:var(--paper);
+  background:radial-gradient(90% 80% at 72% 45%,#16304d 0%,var(--navy) 45%,#050e18 100%);
+}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky-layer{position:absolute;inset:0;width:100%;height:100%;fill:var(--brass-hi);animation:twinkle 5s ease-in-out infinite}
+.sky-layer:nth-child(2){animation-duration:7s;animation-delay:-2s}
+.sky-layer:nth-child(3){animation-duration:9s;animation-delay:-5s}
+@keyframes twinkle{0%,100%{opacity:.75}50%{opacity:.25}}
+.sky-streak{
+  position:absolute;
+  top:12%;
+  left:58%;
+  width:150px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--brass-hi));
+  opacity:0;
+  transform:rotate(-24deg) translateX(-260px);
+  animation:streak 11s ease-in infinite 3s;
+}
+@keyframes streak{0%,88%{opacity:0;transform:rotate(-24deg) translateX(-260px)}91%{opacity:.9}100%{opacity:0;transform:rotate(-24deg) translateX(240px)}}
+.astral-inner{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:5rem;align-items:center;max-width:1240px;margin:0 auto}
+.astral .eyebrow{color:var(--brass)}
+.astral h2{color:var(--brass-hi)}
+.astral-text>p{max-width:32em;opacity:.9}
+.astral-text strong{color:var(--brass-hi)}
+.astral-card{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;margin-top:2.4rem;padding-top:1.8rem;border-top:1px solid rgba(194,160,100,.3)}
+.astral-card dt,.astral-out p{font:400 .66rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+.astral-card dd{display:flex;align-items:center;gap:.5rem;font:italic 400 1.7rem/1.1 var(--serif);color:var(--brass-hi);margin-top:.6rem}
+.moon{width:.72em;height:.72em;fill:var(--brass-hi);filter:drop-shadow(0 0 6px rgba(230,211,163,.55))}
+.astral-out{margin-top:2.2rem;padding:1.4rem 1.6rem;border:1px solid rgba(217,103,95,.45);background:rgba(179,49,43,.08)}
+.astral-out p{color:#e08a83}
+.astral-out ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:.9rem}
+.astral-out li{position:relative;font:italic 400 1.6rem/1.2 var(--serif);color:var(--paper)}
+.astral-out li::after{content:"";position:absolute;left:-4%;right:-4%;top:56%;height:1px;background:#d9675f;transform-origin:0 50%}
+.js .reveal:not(.is-visible) .astral-out li::after{transform:scaleX(0)}
+.is-visible .astral-out li::after{animation:strike .6s cubic-bezier(.6,0,.2,1) both 1.9s}
+.is-visible .astral-out li:nth-child(2)::after{animation-delay:2.1s}
+.is-visible .astral-out li:nth-child(3)::after{animation-delay:2.3s}
+.is-visible .astral-out li:nth-child(4)::after{animation-delay:2.5s}
+@keyframes strike{from{transform:scaleX(0)}to{transform:none}}
+.astral-wheel{justify-self:center;width:min(100%,560px)}
+.wheel{display:block;width:100%;height:auto;color:var(--brass)}
+.wheel-wedge{fill:none;stroke-width:60}
+.wheel-wedge-own{stroke:rgba(230,211,163,.2)}
+.wheel-wedge-out{stroke:rgba(179,49,43,.2)}
+.wheel-sign path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wheel-sign text{fill:currentColor;font:400 6.2px var(--sans);letter-spacing:.16em;text-anchor:middle;text-transform:uppercase}
+.wheel-sign.is-own{color:var(--brass-hi)}
+.wheel-sign.is-own path{stroke-width:2}
+.wheel-sign.is-out{color:#e08a83}
+.wheel-sign line{stroke:#d9675f;stroke-width:1.2;stroke-linecap:round}
+.wheel-sky{fill:var(--brass-hi);opacity:.55}
+.wheel-lines{fill:none;stroke:var(--brass-hi);stroke-width:.8;stroke-dasharray:none;opacity:.8}
+.wheel-stars{fill:var(--brass-hi)}
+.wheel-names{fill:var(--paper);font:italic 400 9px var(--serif);opacity:.75}
+.wheel-caption{fill:var(--brass);font:400 6.6px var(--sans);letter-spacing:.3em;text-anchor:middle}
+
 .quote{
   position:relative;
   padding:0;
@@ -505,6 +565,7 @@ section{padding:8rem var(--gutter)}
   .js .reveal:not(.is-visible) .ink,.js .reveal-hero:not(.is-visible) .ink{stroke-dasharray:none}
   .js .reveal:not(.is-visible) .signature b{clip-path:none}
   .js .reveal:not(.is-visible) .gauge-needle{transform:rotate(var(--to))}
+  .js .reveal:not(.is-visible) .astral-out li::after{transform:none}
 }
 
 @media (max-width:1024px){
@@ -515,6 +576,7 @@ section{padding:8rem var(--gutter)}
   .rules ol{column-gap:2.5rem}
   .gauges-row{gap:2rem}
   .aboard{gap:2.5rem 3rem}
+  .astral-inner{gap:3rem}
   .frame{min-height:560px}
   .portholes{gap:1.4rem}
   .ticket{--cut:57.447%;grid-template-columns:1.35fr 1fr}
@@ -543,6 +605,8 @@ section{padding:8rem var(--gutter)}
   .gauge{grid-template-columns:148px 1fr;align-items:center;gap:1.6rem;text-align:left}
   .gauge figcaption{justify-self:start}
   .aboard{grid-template-columns:1fr}
+  .astral-inner{grid-template-columns:1fr;gap:3.5rem}
+  .astral-wheel{width:min(100%,460px)}
   .aboard-head{grid-column:auto}
   .frame{grid-row:auto;min-height:0;aspect-ratio:1/1.06}
   .quote-inner{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1rem;padding-top:4.5rem}
@@ -574,5 +638,7 @@ section{padding:8rem var(--gutter)}
   .porthole-sea{top:66%}
   .porthole-b{margin-top:3rem}
   .ticket dd{font-size:1.2rem}
+  .astral-card{gap:1.4rem 2.2rem}
+  .astral-card dd,.astral-out li{font-size:1.45rem}
   .btn{padding-left:1.5rem;padding-right:1.5rem;letter-spacing:.2em}
 }
