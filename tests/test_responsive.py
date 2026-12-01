@@ -67,3 +67,37 @@ def test_picking_a_sign_turns_the_wheel_and_gives_the_verdict(
         assert page.locator(".chip[aria-pressed=true]").text_content().strip() == "Piscis"
     finally:
         context.close()
+
+
+def test_left_alone_the_wheel_wanders_until_a_sign_is_picked(
+        live_server: str, browser_instance: Browser) -> None:
+    context = browser_instance.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    try:
+        # The page's clock is ours, so fifteen seconds cost nothing and the
+        # test does not depend on how fast the machine is.
+        page.clock.install()
+        page.goto(live_server, wait_until="networkidle")
+        settle(page)
+        name = page.locator(".verdict-name b")
+        astro = page.locator(".astro")
+        astro.scroll_into_view_if_needed()
+        page.wait_for_function("document.querySelector('.astro').dataset.auto === 'armed'")
+        assert name.text_content() == "Cáncer"
+
+        page.clock.fast_forward(14000)
+        assert name.text_content() == "Cáncer"
+        page.clock.fast_forward(1500)
+        first = name.text_content()
+        assert first != "Cáncer"
+        assert astro.get_attribute("data-auto") == "on"
+        page.clock.fast_forward(4000)
+        second = name.text_content()
+        assert second != first
+
+        page.locator(".chip", has_text="Tauro").click()
+        assert astro.get_attribute("data-auto") == "off"
+        page.clock.fast_forward(60000)
+        assert name.text_content() == "Tauro"
+    finally:
+        context.close()
