@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pathlib
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
@@ -52,10 +53,35 @@ def test_home_links_to_the_configured_whatsapp(client: Any) -> None:
     assert "https://wa.me/5491155550000?text=" in html
 
 
-def test_health(client: Any) -> None:
+def test_health_names_the_commit_and_is_never_cached(client: Any, app_instance: Any) -> None:
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.get_json() == {"status": "ok"}
+    assert response.get_json() == {"status": "ok", "commit": app_instance.config["GIT_SHA"]}
+    assert response.headers["Cache-Control"] == "no-store"
+
+
+def test_commit_comes_from_the_image(monkeypatch: Any) -> None:
+    from app.factory import create_app
+
+    monkeypatch.setenv("GIT_SHA", "abc123")
+    assert create_app().config["GIT_SHA"] == "abc123"
+    monkeypatch.delenv("GIT_SHA")
+    assert create_app().config["GIT_SHA"] == "unknown"
+
+
+def test_fonts_are_served_as_fonts(client: Any) -> None:
+    response = client.get("/static/fonts/jost-latin-300-normal.woff2")
+    assert response.mimetype == "font/woff2"
+
+
+def test_nothing_a_visitor_can_read_carries_a_comment() -> None:
+    served = pathlib.Path(__file__).parent.parent / "app"
+    for path in [*served.glob("templates/*.html"), *served.glob("static/css/*.css"),
+                 *served.glob("static/js/*.js"), *served.glob("static/img/*.svg")]:
+        text = path.read_text(encoding="utf-8")
+        assert "<!--" not in text and "/*" not in text, path.name
+        if path.suffix == ".js":
+            assert not [line for line in text.splitlines() if line.strip().startswith("//")]
 
 
 def test_favicon_is_the_svg_mark(client: Any) -> None:

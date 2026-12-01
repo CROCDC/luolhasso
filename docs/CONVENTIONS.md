@@ -52,7 +52,8 @@ scripts/gate.sh           # what the Gate workflow and Jenkins both run
 ## Writing
 
 - Code, comments and `.md` files are in English; the site's copy is Spanish.
-- Comments explain *why*, not *what*. No comments in `.html` or `.css` files.
+- Comments explain *why*, not *what*. None in anything a visitor can read:
+  the templates and everything under `app/static/`.
 - Commit messages carry no tool or co-author trailers. Never `git push --force`.
 - Plans live in `/plans/` (gitignored), never in `docs/`.
 
@@ -61,12 +62,14 @@ scripts/gate.sh           # what the Gate workflow and Jenkins both run
 1. Work on a branch and open a pull request to `main`.
 2. The **Gate** workflow runs `scripts/gate.sh` in the app image. GitHub Free
    does not enforce checks, so never merge on a red or pending Gate.
-3. Merging runs **Deploy**, which triggers the Jenkins job
-   `lucila-olhasso-web-prod` and waits for it. Jenkins builds the image, runs
-   the gate again on the Pi and `docker compose up -d` behind nginx-proxy on
-   port 7003. Green means the Pi deployed; red means nothing shipped and the
-   site still runs the previous image.
-4. Never deploy by hand on the Pi. If the pipeline is broken, fix the pipeline.
+3. Merging is the deploy. Jenkins on the Pi (job `lucila-olhasso-web-prod`)
+   polls `main` every two minutes, builds the image, runs the gate again and
+   `docker compose up -d` behind nginx-proxy on port 7003. The **Deploy**
+   workflow deploys nothing: it waits until `/health` on the live site reports
+   the merged commit. Green means production is serving it; red means nothing
+   shipped and the site still runs the previous image.
+4. Never deploy by hand on the Pi. If the pipeline is broken, fix the
+   pipeline. It holds no secrets: the repository is public and Jenkins pulls.
 
 ## Visual baselines
 
