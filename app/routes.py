@@ -2,7 +2,7 @@
 
 from urllib.parse import quote
 
-from flask import Flask, Response, jsonify, render_template
+from flask import Flask, Response, jsonify, render_template, send_from_directory
 
 #: Pre-filled so every request arrives with what Lucila needs to decide on it.
 WHATSAPP_MESSAGE = (
@@ -59,6 +59,13 @@ def register_routes(app: Flask) -> None:
     @app.get("/health")
     def health() -> Response:
         return jsonify(status="ok")
+
+    # Browsers ask for this path whatever the page declares; without the
+    # route each visit would render the whole 404 page for it.
+    @app.get("/favicon.ico")
+    def favicon() -> Response:
+        return send_from_directory(app.static_folder or "", "img/favicon.svg",
+                                   mimetype="image/svg+xml")
 
     @app.errorhandler(404)
     def not_found(_: Exception) -> tuple[str, int]:

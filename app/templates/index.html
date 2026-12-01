@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% import "_marks.html" as marks %}
 {% block body %}
-<div class="progress" aria-hidden="true"></div>
+<div class="route" aria-hidden="true">
+  <span class="route-boat"><svg viewBox="0 0 24 24"><path d="M12 2L20 17H12ZM10.5 6L10.5 17H4.5ZM2.5 19H21.5L18.5 22.5H5.5Z" fill="currentColor"/></svg></span>
+</div>
 <nav class="dock" aria-label="Principal">
   <a class="dock-brand" href="#inicio" aria-label="Inicio">{{ marks.monogram() }}<span>Lucila Olhasso</span></a>
   <div class="dock-links">
@@ -158,6 +160,7 @@
         <p class="stub-year">2027</p>
         <a class="btn btn-brass" href="{{ whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         <p class="fine">Cupos muy limitados</p>
+        <div class="stub-code" aria-hidden="true"><i></i><span>LO · 2027 · RDLP</span></div>
       </div>
     </div>
   </section>

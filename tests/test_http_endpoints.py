@@ -41,6 +41,13 @@ def test_health(client: Any) -> None:
     assert response.get_json() == {"status": "ok"}
 
 
+def test_favicon_is_the_svg_mark(client: Any) -> None:
+    response = client.get("/favicon.ico")
+    assert response.status_code == 200
+    assert response.mimetype == "image/svg+xml"
+    assert b"<svg" in response.get_data()
+
+
 def test_unknown_path_is_a_styled_404(client: Any) -> None:
     response = client.get("/no-existe")
     assert response.status_code == 404
