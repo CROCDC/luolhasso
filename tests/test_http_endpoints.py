@@ -85,6 +85,27 @@ def test_nothing_a_visitor_can_read_carries_a_comment() -> None:
             assert not [line for line in text.splitlines() if line.strip().startswith("//")]
 
 
+def test_link_preview_is_absolute_and_its_image_exists(client: Any, app_instance: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    site = app_instance.config["SITE_URL"]
+    assert site.startswith("https://")
+    image = re.search(r'<meta property="og:image" content="([^"]+)"', html).group(1)
+    assert image.startswith(f"{site}/static/img/og.jpg")
+    assert f'<meta property="og:url" content="{site}/">' in html
+    assert f'<link rel="canonical" href="{site}/">' in html
+    response = client.get(image.removeprefix(site))
+    assert response.status_code == 200
+    assert response.mimetype == "image/jpeg"
+
+
+def test_every_response_carries_the_hardening_headers(client: Any) -> None:
+    for path in ("/", "/health", "/no-existe", "/static/css/style.css"):
+        headers = client.get(path).headers
+        assert headers["X-Content-Type-Options"] == "nosniff"
+        assert headers["X-Frame-Options"] == "DENY"
+        assert headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+
+
 def test_favicon_is_the_svg_mark(client: Any) -> None:
     response = client.get("/favicon.ico")
     assert response.status_code == 200

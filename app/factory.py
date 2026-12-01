@@ -7,7 +7,7 @@ from functools import lru_cache
 from typing import Any
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, Response
 from flask_compress import Compress
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -49,6 +49,10 @@ def create_app() -> Flask:
     # Baked into the image by the pipeline; the Deploy workflow reads it back
     # from /health to know which commit production is serving.
     app.config["GIT_SHA"] = os.getenv("GIT_SHA", "unknown")
+    # A link preview is fetched by WhatsApp's servers, which need absolute
+    # URLs; taken from here rather than from the request, whose host and
+    # scheme depend on what each proxy in front chose to forward.
+    app.config["SITE_URL"] = os.getenv("SITE_URL", "https://lu.nexttech.com.ar").rstrip("/")
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = _STATIC_CACHE_MAX_AGE
 
     # Static files are cached for a year, so their URLs carry a content hash:
@@ -64,6 +68,17 @@ def create_app() -> Flask:
         version = _asset_version(os.path.join(app.static_folder or "", values["filename"]))
         if version:
             values["v"] = version
+
+    @app.context_processor
+    def site() -> dict[str, str]:
+        return {"site_url": app.config["SITE_URL"]}
+
+    @app.after_request
+    def harden(response: Response) -> Response:
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
 
     compress.init_app(app)
     register_routes(app)

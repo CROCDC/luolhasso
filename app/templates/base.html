@@ -10,6 +10,13 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Lucila Olhasso — Navegante">
 <meta property="og:description" content="Navegaciones privadas en el Río de la Plata. Agenda exclusiva a partir de 2027.">
+<meta property="og:url" content="{{ site_url }}/">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='img/og.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucila Olhasso, navegante. Rosa de los vientos sobre una carta náutica.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ site_url }}/">
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="{{ url_for('static', filename='fonts/cormorant-garamond-latin-300-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -28,7 +35,7 @@
   <p class="footer-line rise" style="--i:3">Navegante · Río de la Plata · 34°36′ S 58°22′ O</p>
   <div class="footer-flags rise" style="--i:4">
     {{ marks.flags() }}
-    <p>Código internacional de señales: C · H · I · P · A</p>
+    <p>Código internacional de señales: <span>C · H · I · P · A</span></p>
   </div>
 </footer>
 <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
