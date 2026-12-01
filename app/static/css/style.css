@@ -746,6 +746,7 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .chips-grid::-webkit-scrollbar{display:none}
   .chip{flex:none;scroll-snap-align:center;padding:.8rem 1rem}
   .verdict{order:4;justify-self:center}
+  .verdict-line{min-height:2.6em}
   .crux{width:78px;top:-3rem}
   .aboard-head{grid-column:auto}
   .frame{grid-row:auto;min-height:0;aspect-ratio:1/1.06}
@@ -785,6 +786,8 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .verdict-glyph{width:46px;height:46px}
   .verdict-name b{font-size:1.7rem}
   .verdict-line{font-size:1.12rem}
+  .verdict-title{font-size:.68rem;letter-spacing:.14em}
+  .verdict-name{flex-direction:column;align-items:flex-start;gap:.4rem}
   .crux{display:none}
   .btn{padding-left:1.5rem;padding-right:1.5rem;letter-spacing:.2em}
 }
