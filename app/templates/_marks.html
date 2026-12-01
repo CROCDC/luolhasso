@@ -64,11 +64,10 @@
 </div>
 {% endmacro %}
 
-{% macro porthole(label, cls="") %}
+{% macro porthole(photo, alt, cls="") %}
 <figure class="porthole brass {{ cls }}">
   <div class="porthole-glass">
-    <div class="porthole-sea"></div>
-    <figcaption>{{ label }}</figcaption>
+    <img src="{{ url_for('static', filename='img/' + photo) }}" alt="{{ alt }}" width="560" height="560" loading="lazy" decoding="async">
   </div>
   <svg class="porthole-bolts" viewBox="0 0 200 200" aria-hidden="true">
     {% for i in range(8) %}

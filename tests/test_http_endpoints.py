@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pathlib
+import re
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
@@ -100,6 +101,17 @@ def test_unknown_path_is_a_styled_404(client: Any) -> None:
 def test_static_assets_are_served(client: Any) -> None:
     for path in ("/static/css/style.css", "/static/js/main.js"):
         assert client.get(path).status_code == 200
+
+
+def test_every_photo_the_page_names_is_there(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    photos = set(re.findall(r"/static/img/[\w.-]+\.webp\?v=\w+", html))
+    assert len(photos) == 4
+    for url in photos:
+        response = client.get(url)
+        assert response.status_code == 200
+        assert response.mimetype == "image/webp"
+    assert "Foto:" not in html and "Fondo:" not in html
 
 
 def test_whatsapp_url_keeps_only_digits_and_the_message() -> None:
