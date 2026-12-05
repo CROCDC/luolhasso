@@ -455,6 +455,7 @@ section{padding:8rem var(--gutter)}
 .log-when{font:italic 400 1.15rem/1.2 var(--serif);color:var(--brass-lo)}
 .log-card h3{font-size:1.9rem;font-weight:500;line-height:1.1;margin:.35rem 0 .45rem}
 .log-where{font:400 .66rem/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass-lo)}
+.log-miles{margin-top:.35rem;font:italic 400 1.05rem/1.2 var(--serif);color:var(--ink)}
 .log-text{margin-top:1rem;font-size:1rem;line-height:1.65;color:var(--muted)}
 .log-role{margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed var(--rule);font:italic 400 1.15rem/1.3 var(--serif);color:var(--ink)}
 .log-role span{display:block;margin-bottom:.3rem;font:400 .6rem/1 var(--sans);font-style:normal;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-lo)}
