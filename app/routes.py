@@ -99,7 +99,7 @@ TRAJECTORY: list[Leg] = [
         "Tripulante con criterio",
         "Arquitecto naval, ex pelado y, otra vez, el mejor de su generación: Lucila no "
         "navega con cualquiera. Aprende que un barco se diseña con regla y calculadora, "
-        "y se disfruta con facturas."),
+        "y se disfruta con facturas y mucho, mucho mate."),
     Leg("Fecha: entre mate y mate", "San Isidro → Mar del Plata", "Travesía a Mar del Plata",
         "Co-capitana · Administración de alimentos y su consumo correspondiente",
         "El cargo oficial era administrar los alimentos; el extraoficial, consumirlos. "
