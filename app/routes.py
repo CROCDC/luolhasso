@@ -112,8 +112,9 @@ TRAJECTORY: list[Leg] = [
         distance="Unas 255 millas"),
     Leg("16 de mayo de 2026", "Fórmula PRFV 2026", "Campeona", "Co-capitana y proa",
         "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
-        "línea de llegada. La cruzó campeona. Se dice que el premio todavía tiene manchas "
-        "de chipa", source=("El Pampero", "https://elpampero.com.ar")),
+        "línea de llegada. La cruzó campeona. Se dice que el premio todavía tiene migajas "
+        "de chipa y algún que otro palito de yerba",
+        source=("El Pampero", "https://elpampero.com.ar")),
     Leg("2026", "San Isidro → Riachuelo (Uruguay) → San Isidro", "Ida y vuelta a Riachuelo",
         "Timonel · Responsable de gritar «¡botavara!» (con mal timing)",
         "Ella iba al timón y descubrió que las trasluchadas no son su fuerte: la botavara "

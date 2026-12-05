@@ -67,7 +67,8 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
     assert by_title["Ida y vuelta a Riachuelo"].role.endswith("(con mal timing)")
     assert "iba al timón" in by_title["Ida y vuelta a Riachuelo"].text
     assert "La Boca" not in by_title["Ida y vuelta a Riachuelo"].text
-    assert ("Se dice que el premio todavía tiene manchas de chipa (fuente: "
+    assert ("Se dice que el premio todavía tiene migajas de chipa y algún que otro palito "
+            "de yerba (fuente: "
             '<a class="log-source" href="https://elpampero.com.ar" target="_blank" '
             'rel="noopener">El Pampero</a>).') in logbook
     assert [label for _, label in TALLY][0] == "millas de travesía, más o menos"
