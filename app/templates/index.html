@@ -103,8 +103,11 @@
       <div class="rules-new">
         <p class="rules-new-title rise" style="--i:{{ 6 + requirements | length }}">Nuevos requisitos</p>
         <ol start="{{ requirements | length + 1 }}">
-          {% for title, detail in new_requirements %}
-          <li class="rise" style="--i:{{ 6 + requirements | length + loop.index }}"><span>{{ (requirements | length + loop.index) | roman }}</span><div><em class="badge-new">Nuevo</em><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
+          {% for title, detail, crew in new_requirements %}
+          <li class="rise" style="--i:{{ 6 + requirements | length + loop.index }}"><span>{{ (requirements | length + loop.index) | roman }}</span><div><em class="badge-new">Nuevo</em><h3>{{ title }}</h3><p>{{ detail }}</p>{% if crew %}
+            <ul class="crew" aria-label="En casa la esperan">
+              {% for name, photo in crew %}<li><img src="{{ url_for('static', filename=photo) }}" alt="" width="96" height="96" loading="lazy" decoding="async"><span>{{ name }}</span></li>{% endfor %}
+            </ul>{% endif %}</div></li>
           {% endfor %}
         </ol>
       </div>
