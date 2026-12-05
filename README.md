@@ -1,7 +1,7 @@
 # Lucila Olhasso
 
 One-page site to book a sail with Lucila Olhasso: the on-board rulebook, the
-star chart and a WhatsApp booking ticket. Live at <https://lu.nexttech.com.ar>.
+star chart and a WhatsApp booking ticket. Live at <https://lucilaolhasso.com.ar>.
 
 Flask, plain CSS and JavaScript, self-hosted fonts. No database.
 

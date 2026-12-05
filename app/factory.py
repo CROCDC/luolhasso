@@ -52,7 +52,7 @@ def create_app() -> Flask:
     # A link preview is fetched by WhatsApp's servers, which need absolute
     # URLs; taken from here rather than from the request, whose host and
     # scheme depend on what each proxy in front chose to forward.
-    app.config["SITE_URL"] = os.getenv("SITE_URL", "https://lu.nexttech.com.ar").rstrip("/")
+    app.config["SITE_URL"] = os.getenv("SITE_URL", "https://lucilaolhasso.com.ar").rstrip("/")
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = _STATIC_CACHE_MAX_AGE
 
     # Static files are cached for a year, so their URLs carry a content hash:
