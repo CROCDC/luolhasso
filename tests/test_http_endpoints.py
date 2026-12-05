@@ -9,8 +9,8 @@ from urllib.parse import parse_qs, urlparse
 
 from flask import url_for
 
-from app.routes import (NEW_REQUIREMENTS, REQUIREMENTS, VERDICTS, WHATSAPP_MESSAGE, ZODIAC,
-                        roman, whatsapp_url)
+from app.routes import (NEW_REQUIREMENTS, REQUIREMENTS, TALLY, TRAJECTORY, VERDICTS,
+                        WHATSAPP_MESSAGE, ZODIAC, roman, whatsapp_url)
 
 
 def test_home_renders_every_requirement(client: Any) -> None:
@@ -36,6 +36,23 @@ def test_new_requirements_follow_under_their_own_heading(client: Any) -> None:
         assert detail in rulebook
         assert f"<span>{roman(first + offset)}</span>" in html
     assert html.count('class="badge-new"') == len(NEW_REQUIREMENTS)
+
+
+def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    logbook = html[html.index('id="trayectoria"'):html.index('id="carta-astral"')]
+    places = [logbook.index(leg.title) for leg in TRAJECTORY]
+    assert places == sorted(places)
+    for leg in TRAJECTORY:
+        for field in (leg.when, leg.where, leg.role, leg.text):
+            assert field in logbook
+    for figure, label in TALLY:
+        assert f"<dt>{figure}</dt><dd>{label}</dd>" in logbook
+    assert logbook.count("is-ahead") == 1 and "En preparación" in logbook
+    for name in ("Bob Pérez Patiño", "Pablo Hernán Furchi", "Duende Chino Náutico",
+                 "Fórmula PRFV 2026", "16 de mayo de 2026", "Mar del Plata", "2028"):
+        assert name in logbook
+    assert 'href="#trayectoria"' in html
 
 
 def test_home_states_what_makes_it_exclusive(client: Any) -> None:

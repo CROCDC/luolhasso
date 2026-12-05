@@ -371,6 +371,124 @@ section{padding:8rem var(--gutter)}
 .porthole-bolts{position:absolute;inset:0;width:100%;height:100%;fill:#6b5120}
 .porthole-label{color:var(--brass-lo);text-align:center;margin-top:1.3rem}
 
+.log{
+  position:relative;
+  overflow:hidden;
+  max-width:none;
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 18%,var(--paper-2) 82%,var(--paper) 100%);
+}
+.log-chart{position:absolute;inset:0;width:100%;height:100%;color:var(--brass-lo);opacity:.22;pointer-events:none}
+.log-head{position:relative;max-width:640px;margin:0 auto;text-align:center}
+.log-head .eyebrow{justify-content:center}
+.log-head .rope{margin:2rem auto}
+.log-head>p:last-child{color:var(--muted)}
+.log-list{
+  --rail:64px;
+  position:relative;
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr var(--rail) 1fr;
+  max-width:1120px;
+  margin:4.5rem auto 0;
+}
+.log-list::before{
+  content:"";
+  position:absolute;
+  top:.6rem;
+  bottom:0;
+  left:50%;
+  width:0;
+  border-left:1px dashed var(--brass-lo);
+  opacity:.55;
+}
+.log-list::after{
+  content:"";
+  position:absolute;
+  top:.6rem;
+  bottom:0;
+  left:calc(50% - 1px);
+  width:3px;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass-lo));
+  transform-origin:50% 0;
+  transform:scaleY(0);
+}
+.log-leg{display:contents}
+.log-pin{
+  grid-column:2;
+  position:relative;
+  z-index:1;
+  justify-self:center;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  margin-top:1.8rem;
+  border-radius:50%;
+  color:var(--brass-hi);
+  background:var(--navy);
+  box-shadow:0 0 0 4px var(--paper-2),0 0 0 5px var(--brass-lo);
+}
+.log-pin .star{width:14px;height:14px}
+.log-card{
+  position:relative;
+  margin:0 0 2.4rem;
+  padding:1.9rem 2.1rem 1.7rem;
+  background:linear-gradient(180deg,#fbf7ee,#f4ecdc);
+  border:1px solid var(--rule);
+  box-shadow:0 22px 40px -28px rgba(7,19,31,.55);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+}
+.log-card:hover{transform:translateY(-3px);box-shadow:0 30px 50px -30px rgba(7,19,31,.6)}
+.log-leg:nth-child(odd) .log-card{grid-column:1;text-align:right}
+.log-leg:nth-child(even) .log-card{grid-column:3}
+.log-pin{grid-row:var(--row)}
+.log-card{grid-row:var(--row) / span 2;align-self:start}
+.log-card::before{
+  content:"";
+  position:absolute;
+  top:2.35rem;
+  width:calc(var(--rail) / 2 - 17px);
+  border-top:1px dashed var(--brass-lo);
+}
+.log-leg:nth-child(odd) .log-card::before{left:100%}
+.log-leg:nth-child(even) .log-card::before{right:100%}
+.log-when{font:italic 400 1.15rem/1.2 var(--serif);color:var(--brass-lo)}
+.log-card h3{font-size:1.9rem;font-weight:500;line-height:1.1;margin:.35rem 0 .45rem}
+.log-where{font:400 .66rem/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass-lo)}
+.log-text{margin-top:1rem;font-size:1rem;line-height:1.65;color:var(--muted)}
+.log-role{margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed var(--rule);font:italic 400 1.15rem/1.3 var(--serif);color:var(--ink)}
+.log-role span{display:block;margin-bottom:.3rem;font:400 .6rem/1 var(--sans);font-style:normal;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-lo)}
+.log-leg.is-ahead .log-card{background:repeating-linear-gradient(135deg,rgba(194,160,100,.07) 0 10px,transparent 10px 20px),linear-gradient(180deg,#fbf7ee,#f4ecdc);border-style:dashed;border-color:var(--brass-lo)}
+.log-leg.is-ahead .log-pin{background:var(--paper);color:var(--brass-lo);animation:beacon 2.4s ease-out infinite}
+.log-stamp{
+  position:absolute;
+  top:1.2rem;
+  padding:.35em .7em .3em;
+  font:400 .58rem/1 var(--sans);
+  font-style:normal;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#9e3029;
+  border:1px solid rgba(158,48,41,.55);
+  border-radius:2px;
+  transform:rotate(4deg);
+}
+.log-leg:nth-child(odd) .log-stamp{left:1.4rem}
+.log-leg:nth-child(even) .log-stamp{right:1.4rem}
+.log-tally{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  max-width:1120px;
+  margin:3rem auto 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.log-tally div{padding:2rem 1rem;text-align:center}
+.log-tally div+div{border-left:1px dashed var(--rule)}
+.log-tally dt{font:300 clamp(3rem,6vw,4.4rem)/1 var(--serif);font-variant-numeric:lining-nums;color:var(--brass-lo)}
+.log-tally dd{margin-top:.7rem;font:400 .66rem/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
 .astral{
   position:relative;
   overflow:hidden;
@@ -684,11 +802,13 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .route-boat{position:absolute;top:-11px;left:-11px;width:22px;height:22px;color:var(--brass);animation:voyage linear both;animation-timeline:scroll(root)}
   .route-boat svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 3px var(--deep))}
   .sky{animation:sky-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .log-list::after{animation:route-draw linear both;animation-timeline:view();animation-range:entry 20% cover 70%}
   .hero-compass-turn{animation:turn linear both;animation-timeline:scroll(root);animation-range:0 130vh}
   .hero-text{animation:sink linear both;animation-timeline:scroll(root);animation-range:10vh 95vh}
 }
 @keyframes voyage{to{transform:translate3d(0,60vh,0)}}
 @keyframes turn{to{transform:rotate(110deg)}}
+@keyframes route-draw{to{transform:scaleY(1)}}
 @keyframes sky-drift{from{transform:translate3d(0,-60px,0)}to{transform:translate3d(0,60px,0)}}
 @keyframes sink{to{opacity:0;transform:translate3d(0,-70px,0)}}
 
@@ -701,6 +821,7 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .js .reveal:not(.is-visible) .signature b{clip-path:none}
   .js .reveal:not(.is-visible) .gauge-needle{transform:rotate(var(--to))}
   .js .reveal:not(.is-visible) .astral-out li::after{transform:none}
+  .log-list::after{transform:none}
 }
 
 @media (max-width:1024px){
@@ -712,6 +833,12 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .gauges-row{gap:2rem}
   .aboard{gap:2.5rem 3rem}
   .astral-inner{gap:3rem}
+  .log-list{--rail:48px}
+  .log-card{padding:1.6rem 1.6rem 1.5rem}
+  .log-card h3{font-size:1.65rem}
+  .log-tally{grid-template-columns:repeat(2,1fr)}
+  .log-tally div:nth-child(3){border-left:0}
+  .log-tally div:nth-child(n+3){border-top:1px dashed var(--rule)}
   .chips-grid{grid-template-columns:repeat(3,1fr)}
   .frame{min-height:560px}
   .portholes{gap:1.4rem}
@@ -740,6 +867,14 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .gauge{grid-template-columns:148px 1fr;align-items:center;gap:1.6rem;text-align:left}
   .gauge figcaption{justify-self:start}
   .aboard{grid-template-columns:1fr}
+  .log-list{grid-template-columns:40px 1fr;margin-top:3.2rem}
+  .log-list::before{left:20px}
+  .log-list::after{left:19px}
+  .log-pin{grid-column:1;width:30px;height:30px;margin-top:1.6rem}
+  .log-card{grid-row:var(--row) / span 1}
+  .log-leg:nth-child(odd) .log-card,.log-leg:nth-child(even) .log-card{grid-column:2;text-align:left}
+  .log-leg:nth-child(odd) .log-card::before,.log-leg:nth-child(even) .log-card::before{left:auto;right:100%;width:5px;top:2.25rem}
+  .log-leg:nth-child(odd) .log-stamp,.log-leg:nth-child(even) .log-stamp{left:auto;right:1.2rem}
   .astral{padding-top:7.5rem;padding-bottom:8.5rem}
   .astral-inner{grid-template-columns:1fr;gap:3.2rem}
   .astral-inner{gap:2.2rem}
@@ -779,6 +914,15 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .rules li,.rules li:last-child:nth-child(odd){gap:1rem}
   .rules li span,.rules li:last-child:nth-child(odd) span{flex-basis:2rem}
   .rules-new-title{letter-spacing:.24em;gap:.9rem}
+  .log-list{grid-template-columns:30px 1fr}
+  .log-list::before{left:15px}
+  .log-list::after{left:14px}
+  .log-pin{width:26px;height:26px}
+  .log-pin .star{width:11px;height:11px}
+  .log-card{padding:1.4rem 1.2rem 1.3rem;margin-bottom:1.8rem}
+  .log-card h3{font-size:1.5rem}
+  .log-tally div{padding:1.5rem .6rem}
+  .log-tally dd{letter-spacing:.16em}
   .rules-foot{flex-direction:column-reverse;align-items:center;gap:2rem;text-align:center}
   .gauge{grid-template-columns:128px 1fr;gap:1.3rem}
   .gauge figcaption b{font-size:1.7rem}
