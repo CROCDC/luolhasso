@@ -22,6 +22,19 @@ def test_home_renders_every_requirement(client: Any) -> None:
         assert detail in html
 
 
+def test_the_cats_waiting_at_home_have_their_chips(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    rulebook = html[html.index("Nuevos requisitos"):html.index('class="rules-foot"')]
+    crew = NEW_REQUIREMENTS[-1][2]
+    assert [name for name, _, _ in crew] == ["Brazu", "Charly"]
+    assert "En casa la esperan" in rulebook
+    for name, photo, caption in crew:
+        assert f"<b>{name}</b>" in rulebook
+        assert f"<small>{caption}</small>" in rulebook
+        assert f'src="/static/{photo}?v=' in rulebook
+        assert client.get(f"/static/{photo}").mimetype == "image/webp"
+
+
 def test_new_requirements_follow_under_their_own_heading(client: Any) -> None:
     html = client.get("/").get_data(as_text=True)
     heading = html.index("Nuevos requisitos")
@@ -31,7 +44,7 @@ def test_new_requirements_follow_under_their_own_heading(client: Any) -> None:
     # The marquee above names them too, so only the rulebook after the
     # heading counts.
     rulebook = html[heading:]
-    for offset, (title, detail) in enumerate(NEW_REQUIREMENTS):
+    for offset, (title, detail, _) in enumerate(NEW_REQUIREMENTS):
         assert title in rulebook
         assert detail in rulebook
         assert f"<span>{roman(first + offset)}</span>" in html
@@ -199,7 +212,7 @@ def test_static_assets_are_served(client: Any) -> None:
 def test_every_photo_the_page_names_is_there(client: Any) -> None:
     html = client.get("/").get_data(as_text=True)
     photos = set(re.findall(r"/static/img/[\w.-]+\.webp\?v=\w+", html))
-    assert len(photos) == 4
+    assert len(photos) == 6
     for url in photos:
         response = client.get(url)
         assert response.status_code == 200
