@@ -78,6 +78,11 @@ def create_app() -> Flask:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        # The site is a joke among friends and must not come up when someone
+        # searches her name. A header rather than robots.txt: a crawler barred
+        # from a page never reads its noindex and may list the bare URL anyway,
+        # and the header also reaches the photos, which carry no meta tags.
+        response.headers.setdefault("X-Robots-Tag", "noindex, nofollow, noarchive, noimageindex")
         return response
 
     compress.init_app(app)

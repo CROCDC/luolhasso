@@ -191,6 +191,15 @@ def test_every_response_carries_the_hardening_headers(client: Any) -> None:
         assert headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
 
 
+def test_no_search_engine_is_allowed_to_list_the_site(client: Any) -> None:
+    directives = "noindex, nofollow, noarchive, noimageindex"
+    for path in ("/", "/health", "/no-existe", "/static/img/og.jpg", "/favicon.ico"):
+        assert client.get(path).headers["X-Robots-Tag"] == directives, path
+    for path in ("/", "/no-existe"):
+        html = client.get(path).get_data(as_text=True)
+        assert f'<meta name="robots" content="{directives}">' in html
+
+
 def test_favicon_is_the_svg_mark(client: Any) -> None:
     response = client.get("/favicon.ico")
     assert response.status_code == 200
