@@ -64,6 +64,7 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
     assert '<p class="log-miles">Unas 255 millas</p>' in logbook
     assert "as de guía" in by_title["Travesía a Mar del Plata"].text
     assert by_title["Ida y vuelta a Riachuelo"].role.startswith("Timonel")
+    assert by_title["Ida y vuelta a Riachuelo"].role.endswith("(con mal timing)")
     assert "iba al timón" in by_title["Ida y vuelta a Riachuelo"].text
     assert "La Boca" not in by_title["Ida y vuelta a Riachuelo"].text
     assert ("Se dice que el premio todavía tiene manchas de chipa (fuente: "
