@@ -44,7 +44,7 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
     places = [logbook.index(leg.title) for leg in TRAJECTORY]
     assert places == sorted(places)
     for leg in TRAJECTORY:
-        for field in (leg.when, leg.where, leg.role, leg.text):
+        for field in (leg.when, leg.where, leg.role, leg.text, leg.distance):
             assert field in logbook
     for figure, label in TALLY:
         assert f"<dt>{figure}</dt><dd>{label}</dd>" in logbook
@@ -55,8 +55,14 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
     assert 'href="#trayectoria"' in html
     assert "se disfruta con facturas y mucho, mucho mate." in TRAJECTORY[1].text
     titles = [leg.title for leg in TRAJECTORY]
-    assert titles.index("Campeona") < titles.index("Ida y vuelta al Riachuelo") \
+    assert titles.index("Campeona") < titles.index("Ida y vuelta a Riachuelo") \
         < titles.index("Curso de regatas")
+    by_title = {leg.title: leg for leg in TRAJECTORY}
+    assert "Riachuelo (Uruguay)" in by_title["Ida y vuelta a Riachuelo"].where
+    assert by_title["Ida y vuelta a Riachuelo"].distance == "Unas 65 millas, ida y vuelta"
+    assert by_title["Travesía a Mar del Plata"].distance == "Unas 255 millas"
+    assert '<p class="log-miles">Unas 255 millas</p>' in logbook
+    assert "as de guía" in by_title["Travesía a Mar del Plata"].text
     voyage = TRAJECTORY[-1]
     assert voyage.role == "Capitana"
     assert "hora y media" not in voyage.text

@@ -87,6 +87,7 @@ class Leg(NamedTuple):
     role: str
     text: str
     ahead: bool = False
+    distance: str = ""
 
 
 #: Where a date is unknown the logbook says why instead of inventing one.
@@ -104,16 +105,20 @@ TRAJECTORY: list[Leg] = [
         "Co-capitana · Administración de alimentos y su consumo correspondiente",
         "El cargo oficial era administrar los alimentos; el extraoficial, consumirlos. "
         "Cumplió los dos. El barco llegó entero, la tripulación feliz y la despensa vacía, "
-        "tal como estaba planificado."),
+        "tal como estaba planificado. Y todo sin saber hacer un as de guía: los cabos los "
+        "amarraba otro; ella amarraba la despensa.",
+        distance="Unas 255 millas"),
     Leg("16 de mayo de 2026", "Fórmula PRFV 2026", "Campeona", "Co-capitana y proa",
         "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
         "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
-    Leg("2026", "San Isidro → Riachuelo → San Isidro", "Ida y vuelta al Riachuelo",
+    Leg("2026", "San Isidro → Riachuelo (Uruguay) → San Isidro", "Ida y vuelta a Riachuelo",
         "Tripulante · Especialista en agacharse a tiempo",
+        "No confundir con el de La Boca: este Riachuelo está en Uruguay, cerca de Colonia. "
         "Descubrimiento del viaje: las trasluchadas no son su fuerte. La botavara pasó de "
         "banda sin avisar, ella se agachó justo y el mate no se volcó. Prioridades claras. "
         "Desde entonces, a favor del viento, prefiere virar por avante y dar la vuelta "
-        "larga."),
+        "larga.",
+        distance="Unas 65 millas, ida y vuelta"),
     Leg("2026", "Escuela del Duende Chino Náutico", "Curso de regatas", "Alumna avanzada",
         "Nadie conoce su nombre real. Aparece en el muelle, explica la largada perfecta y "
         "se esfuma antes de que alguien le ofrezca chipa. Lucila anotó todo."),

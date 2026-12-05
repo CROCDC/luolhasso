@@ -166,6 +166,7 @@
           <p class="log-when">{{ leg.when }}</p>
           <h3>{{ leg.title }}</h3>
           <p class="log-where">{{ leg.where }}</p>
+          {% if leg.distance %}<p class="log-miles">{{ leg.distance }}</p>{% endif %}
           <p class="log-text">{{ leg.text }}</p>
           <p class="log-role"><span>Puesto</span>{{ leg.role }}</p>
         </article>
