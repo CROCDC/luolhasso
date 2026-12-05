@@ -70,6 +70,8 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
     assert ("Se dice que el premio todavía tiene manchas de chipa (fuente: "
             '<a class="log-source" href="https://elpampero.com.ar" target="_blank" '
             'rel="noopener">El Pampero</a>).') in logbook
+    assert [label for _, label in TALLY][0] == "millas de travesía, más o menos"
+    assert "mejores de su generación" not in logbook[logbook.index("log-tally"):]
     voyage = TRAJECTORY[-1]
     assert voyage.role == "Capitana"
     assert "hora y media" not in voyage.text
