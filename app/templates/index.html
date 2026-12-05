@@ -167,7 +167,7 @@
           <h3>{{ leg.title }}</h3>
           <p class="log-where">{{ leg.where }}</p>
           {% if leg.distance %}<p class="log-miles">{{ leg.distance }}</p>{% endif %}
-          <p class="log-text">{{ leg.text }}</p>
+          <p class="log-text">{{ leg.text }}{% if leg.source %} (fuente: <a class="log-source" href="{{ leg.source[1] }}" target="_blank" rel="noopener">{{ leg.source[0] }}</a>).{% endif %}</p>
           <p class="log-role"><span>Puesto</span>{{ leg.role }}</p>
         </article>
       </li>
