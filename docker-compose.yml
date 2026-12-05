@@ -5,7 +5,13 @@ services:
       context: .
       dockerfile: Dockerfile
     environment:
-      - VIRTUAL_HOST=lu.nexttech.com.ar
+      # TLS for lucilaolhasso.com.ar terminates at the Cloudflare Tunnel, which
+      # reaches nginx-proxy over plain HTTP (port 80); noredirect keeps
+      # nginx-proxy from bouncing those requests back to HTTPS, which would
+      # loop through the tunnel. lu.nexttech.com.ar still arrives on 443 with
+      # its own certificate and stays routed while the new domain takes over.
+      - VIRTUAL_HOST=lucilaolhasso.com.ar,www.lucilaolhasso.com.ar,lu.nexttech.com.ar
+      - HTTPS_METHOD=noredirect
       - VIRTUAL_PORT=7003
       - LETSENCRYPT_HOST=lu.nexttech.com.ar
       - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL:-admin@pantech.solutions}
