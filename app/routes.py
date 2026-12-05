@@ -112,12 +112,12 @@ TRAJECTORY: list[Leg] = [
         "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
         "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
     Leg("2026", "San Isidro → Riachuelo (Uruguay) → San Isidro", "Ida y vuelta a Riachuelo",
-        "Tripulante · Especialista en agacharse a tiempo",
+        "Timonel · Responsable de gritar «¡botavara!» (con algo de retraso)",
         "No confundir con el de La Boca: este Riachuelo está en Uruguay, cerca de Colonia. "
-        "Descubrimiento del viaje: las trasluchadas no son su fuerte. La botavara pasó de "
-        "banda sin avisar, ella se agachó justo y el mate no se volcó. Prioridades claras. "
-        "Desde entonces, a favor del viento, prefiere virar por avante y dar la vuelta "
-        "larga.",
+        "Ella iba al timón y descubrió que las trasluchadas no son su fuerte: la botavara "
+        "pasó de banda sin aviso, la tripulación se agachó justo y el mate no se volcó. "
+        "Prioridades claras. Desde entonces, a favor del viento, prefiere virar por avante "
+        "y dar la vuelta larga.",
         distance="Unas 65 millas, ida y vuelta"),
     Leg("2026", "Escuela del Duende Chino Náutico", "Curso de regatas", "Alumna avanzada",
         "Nadie conoce su nombre real. Aparece en el muelle, explica la largada perfecta y "
