@@ -28,6 +28,18 @@ REQUIREMENTS: list[tuple[str, str]] = [
     ("Mucha comida a bordo", "Chipa obligatorio. Mate y otras bebidas, bien surtidas."),
 ]
 
+#: Added after the rulebook was first published; the page shows them under
+#: their own heading and keeps counting from where the first list stops.
+NEW_REQUIREMENTS: list[tuple[str, str]] = [
+    # A non-breaking hyphen: a narrow phone otherwise wraps the title as
+    # "self-" / "tailing".
+    ("Molinetes con self\u2011tailing",
+     "El nudo de cornamusa es difícil, y la náutica no es para renegar."),
+    ("Salidas de hora y media",
+     "Ni un minuto más: en casa la esperan Brazu, Charly, un capítulo de Los Simpson "
+     "y su pijama."),
+]
+
 
 class Sign(NamedTuple):
     """One sign on the wheel and what Lucila makes of it."""
@@ -93,6 +105,7 @@ def register_routes(app: Flask) -> None:
         return render_template(
             "index.html",
             requirements=REQUIREMENTS,
+            new_requirements=NEW_REQUIREMENTS,
             zodiac=ZODIAC,
             verdicts=VERDICTS,
             whatsapp=whatsapp_url(app.config["WHATSAPP_NUMBER"]),

@@ -59,7 +59,7 @@
   <div class="strip-track">
     {% for copy in range(4) %}
     <p{% if copy %} aria-hidden="true"{% endif %}>
-      Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }} Aries, Libra, Sagitario y Acuario, abstenerse {{ marks.star() }}
+      Agenda 2027 {{ marks.star() }} Veleros de 50 pies en adelante {{ marks.star() }} Solo por WhatsApp {{ marks.star() }} Chipa obligatorio {{ marks.star() }} Máximo 10 viradas {{ marks.star() }} Clubes de élite {{ marks.star() }} Aries, Libra, Sagitario y Acuario, abstenerse {{ marks.star() }} Molinetes self-tailing {{ marks.star() }} Salidas de hora y media {{ marks.star() }}
     </p>
     {% endfor %}
   </div>
@@ -99,6 +99,14 @@
         <li class="rise" style="--i:{{ 5 + loop.index }}"><span>{{ loop.index | roman }}</span><div><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
         {% endfor %}
       </ol>
+      <div class="rules-new">
+        <p class="rules-new-title rise" style="--i:{{ 6 + requirements | length }}">Nuevos requisitos</p>
+        <ol start="{{ requirements | length + 1 }}">
+          {% for title, detail in new_requirements %}
+          <li class="rise" style="--i:{{ 6 + requirements | length + loop.index }}"><span>{{ (requirements | length + loop.index) | roman }}</span><div><em class="badge-new">Nuevo</em><h3>{{ title }}</h3><p>{{ detail }}</p></div></li>
+          {% endfor %}
+        </ol>
+      </div>
       <footer class="rules-foot">
         <p class="signature"><b>Lucila Olhasso</b><span>Navegante</span></p>
         {{ marks.seal() }}
