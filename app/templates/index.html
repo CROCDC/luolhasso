@@ -9,6 +9,7 @@
   <div class="dock-links">
     <a href="#reglamento">Reglamento</a>
     <a href="#a-bordo">A bordo</a>
+    <a href="#trayectoria">Trayectoria</a>
     <a href="#carta-astral">Carta astral</a>
     <a href="#reservar">Reservas</a>
   </div>
@@ -137,13 +138,54 @@
     </div>
   </section>
 
+  <section class="log reveal" id="trayectoria">
+    <svg class="log-chart" viewBox="0 0 1440 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M-40 180C260 120 420 300 720 240S1180 80 1480 160"/>
+        <path d="M-40 260C240 200 440 380 720 320S1160 160 1480 240" stroke-dasharray="2 7"/>
+        <path d="M-40 1300C300 1240 520 1420 760 1360S1200 1200 1480 1280"/>
+        <path d="M-40 1380C280 1320 500 1500 760 1440S1180 1280 1480 1360" stroke-dasharray="2 7"/>
+      </g>
+      <g class="soundings" fill="currentColor">
+        <text x="120" y="520">4,1</text><text x="1290" y="610">5,6</text><text x="210" y="900">3,8</text>
+        <text x="1220" y="980">6,2</text><text x="160" y="1180">2,9</text><text x="1300" y="1150">7,4</text>
+      </g>
+    </svg>
+    <div class="log-head">
+      <p class="eyebrow rise"><b>04</b> Trayectoria</p>
+      <h2><span class="line" style="--i:1"><span>Bitácora de</span></span><span class="line" style="--i:3"><span>una navegante</span></span></h2>
+      <div class="rope rise" style="--i:5"></div>
+      <p class="rise" style="--i:6">Cuatro años de agua dulce, salada y del Río de la Plata, que es un poco de cada una. Asentado de puño y letra, con alguna mancha de mate.</p>
+    </div>
+    <ol class="log-list">
+      {% for leg in trajectory %}
+      <li class="log-leg{% if leg.ahead %} is-ahead{% endif %} rise" style="--i:{{ 3 + loop.index }};--row:{{ loop.index }}">
+        <span class="log-pin" aria-hidden="true">{{ marks.star() }}</span>
+        <article class="log-card">
+          {% if leg.ahead %}<em class="log-stamp">En preparación</em>{% endif %}
+          <p class="log-when">{{ leg.when }}</p>
+          <h3>{{ leg.title }}</h3>
+          <p class="log-where">{{ leg.where }}</p>
+          <p class="log-text">{{ leg.text }}</p>
+          <p class="log-role"><span>Puesto</span>{{ leg.role }}</p>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+    <dl class="log-tally">
+      {% for figure, label in tally %}
+      <div class="rise" style="--i:{{ 10 + loop.index }}"><dt>{{ figure }}</dt><dd>{{ label }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+
   <section class="astral reveal" id="carta-astral" data-live>
     {{ marks.sky() }}
     {{ marks.glyph_defs() }}
     <div class="astral-inner">
       <div class="astral-text">
         {{ marks.crux() }}
-        <p class="eyebrow rise"><b>04</b> Carta astral</p>
+        <p class="eyebrow rise"><b>05</b> Carta astral</p>
         <h2><span class="line" style="--i:1"><span>Las estrellas</span></span><span class="line" style="--i:3"><span>también opinan.</span></span></h2>
         <div class="rope rise" style="--i:5"></div>
         <p class="rise" style="--i:6">Antes del GPS se navegaba mirando el cielo: la Cruz del Sur marcaba el rumbo. Lucila lo sigue mirando, y también le pregunta por la tripulación. Nació un <strong>6 de julio</strong>: es de Cáncer, signo de agua regido por la Luna, la misma que mueve las mareas.</p>
@@ -190,7 +232,7 @@
   <section id="reservar" class="book reveal">
     <div class="ticket rise">
       <div class="ticket-main">
-        <p class="eyebrow"><b>05</b> Solicitud de embarque</p>
+        <p class="eyebrow"><b>06</b> Solicitud de embarque</p>
         <h2><span class="line" style="--i:2"><span>Solicitá tu turno</span></span></h2>
         <p class="rise" style="--i:4">Las reservas se gestionan únicamente por WhatsApp. Cada solicitud se evalúa en forma personal.</p>
         <dl>

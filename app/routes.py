@@ -77,6 +77,55 @@ VERDICTS: dict[str, str] = {
     "": "Bienvenido a bordo",
 }
 
+
+class Leg(NamedTuple):
+    """One entry of the logbook, oldest first."""
+
+    when: str
+    where: str
+    title: str
+    role: str
+    text: str
+    ahead: bool = False
+
+
+#: Where a date is unknown the logbook says why instead of inventing one.
+TRAJECTORY: list[Leg] = [
+    Leg("2022", "YCO", "Curso de timonel", "Alumna aplicada",
+        "Aprende a gobernar con Bob Pérez Patiño, el mejor instructor de su generación. "
+        "Primera lección: la caña se mueve para el otro lado. Segunda: el mate no se "
+        "apoya en la bañera."),
+    Leg("Fecha borrada por una ola", "Río de la Plata", "Salidas con Pablo Hernán Furchi",
+        "Tripulante con criterio",
+        "Arquitecto naval, ex pelado y, otra vez, el mejor de su generación: Lucila no "
+        "navega con cualquiera. Aprende que un barco se diseña con regla y calculadora, "
+        "y se disfruta con facturas."),
+    Leg("Fecha: entre mate y mate", "San Isidro → Mar del Plata", "Travesía a Mar del Plata",
+        "Co-capitana · Administración de alimentos y su consumo correspondiente",
+        "El cargo oficial era administrar los alimentos; el extraoficial, consumirlos. "
+        "Cumplió los dos. El barco llegó entero, la tripulación feliz y la despensa vacía, "
+        "tal como estaba planificado."),
+    Leg("16 de mayo de 2026", "Fórmula PRFV 2026", "Campeona", "Co-capitana y proa",
+        "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
+        "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
+    Leg("2026", "Escuela del Duende Chino Náutico", "Curso de regatas", "Alumna avanzada",
+        "Nadie conoce su nombre real. Aparece en el muelle, explica la largada perfecta y "
+        "se esfuma antes de que alguien le ofrezca chipa. Lucila anotó todo."),
+    Leg("2028", "Alrededor del mundo", "Primera vuelta al mundo en solitario",
+        "Capitana, cocinera y tripulación completa",
+        "Ya está comprando la comida y el chipa. Todavía no tiene el barco. Requisitos del "
+        "barco: 50 pies o más, molinetes self\u2011tailing y volver a casa en hora y media.",
+        ahead=True),
+]
+
+#: The logbook's numbers, in the same spirit.
+TALLY: list[tuple[str, str]] = [
+    ("2", "mejores de su generación"),
+    ("1", "campeonato desde la proa"),
+    ("0", "barcos para la vuelta al mundo"),
+    ("∞", "chipas en la despensa"),
+]
+
 _ROMAN = ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
 
 
@@ -108,6 +157,8 @@ def register_routes(app: Flask) -> None:
             new_requirements=NEW_REQUIREMENTS,
             zodiac=ZODIAC,
             verdicts=VERDICTS,
+            trajectory=TRAJECTORY,
+            tally=TALLY,
             whatsapp=whatsapp_url(app.config["WHATSAPP_NUMBER"]),
         )
 
