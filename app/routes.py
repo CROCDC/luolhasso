@@ -111,10 +111,10 @@ TRAJECTORY: list[Leg] = [
     Leg("2026", "Escuela del Duende Chino Náutico", "Curso de regatas", "Alumna avanzada",
         "Nadie conoce su nombre real. Aparece en el muelle, explica la largada perfecta y "
         "se esfuma antes de que alguien le ofrezca chipa. Lucila anotó todo."),
-    Leg("2028", "Alrededor del mundo", "Primera vuelta al mundo en solitario",
-        "Capitana, cocinera y tripulación completa",
+    Leg("2028", "Alrededor del mundo", "Primera vuelta al mundo en solitario", "Capitana",
         "Ya está comprando la comida y el chipa. Todavía no tiene el barco. Requisitos del "
-        "barco: 50 pies o más, molinetes self\u2011tailing y volver a casa en hora y media.",
+        "barco: 50 pies o más y molinetes self\u2011tailing. Las escalas, donde haya buen "
+        "chipa.",
         ahead=True),
 ]
 
