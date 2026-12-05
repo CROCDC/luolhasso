@@ -25,10 +25,12 @@ def test_home_renders_every_requirement(client: Any) -> None:
 def test_the_cats_waiting_at_home_have_their_chips(client: Any) -> None:
     html = client.get("/").get_data(as_text=True)
     rulebook = html[html.index("Nuevos requisitos"):html.index('class="rules-foot"')]
-    crew = dict(NEW_REQUIREMENTS[-1][2])
-    assert list(crew) == ["Brazu", "Charly"]
-    for name, photo in crew.items():
-        assert f"<span>{name}</span>" in rulebook
+    crew = NEW_REQUIREMENTS[-1][2]
+    assert [name for name, _, _ in crew] == ["Brazu", "Charly"]
+    assert "En casa la esperan" in rulebook
+    for name, photo, caption in crew:
+        assert f"<b>{name}</b>" in rulebook
+        assert f"<small>{caption}</small>" in rulebook
         assert f'src="/static/{photo}?v=' in rulebook
         assert client.get(f"/static/{photo}").mimetype == "image/webp"
 

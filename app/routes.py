@@ -30,7 +30,7 @@ REQUIREMENTS: list[tuple[str, str]] = [
 
 #: Added after the rulebook was first published; the page shows them under
 #: their own heading and keeps counting from where the first list stops.
-NEW_REQUIREMENTS: list[tuple[str, str, list[tuple[str, str]]]] = [
+NEW_REQUIREMENTS: list[tuple[str, str, list[tuple[str, str, str]]]] = [
     # A non-breaking hyphen: a narrow phone otherwise wraps the title as
     # "self-" / "tailing".
     ("Molinetes con self\u2011tailing",
@@ -39,7 +39,8 @@ NEW_REQUIREMENTS: list[tuple[str, str, list[tuple[str, str]]]] = [
      "Ni un minuto más: en casa la esperan Brazu, Charly, un capítulo de Los Simpson "
      "y su pijama.",
      # The cats who wait at home, each photo cropped to the face.
-     [("Brazu", "img/gato-brazu.webp"), ("Charly", "img/gato-charly.webp")]),
+     [("Brazu", "img/gato-brazu.webp", "Supervisa la compu"),
+      ("Charly", "img/gato-charly.webp", "Custodia el sillón")]),
 ]
 
 
