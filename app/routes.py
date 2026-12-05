@@ -88,6 +88,8 @@ class Leg(NamedTuple):
     text: str
     ahead: bool = False
     distance: str = ""
+    #: (name, url) of where a claim in the text comes from; shown as a link.
+    source: tuple[str, str] | None = None
 
 
 #: Where a date is unknown the logbook says why instead of inventing one.
@@ -110,9 +112,10 @@ TRAJECTORY: list[Leg] = [
         distance="Unas 255 millas"),
     Leg("16 de mayo de 2026", "Fórmula PRFV 2026", "Campeona", "Co-capitana y proa",
         "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
-        "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
+        "línea de llegada. La cruzó campeona. Se dice que el premio todavía tiene manchas "
+        "de chipa", source=("El Pampero", "https://elpampero.com.ar")),
     Leg("2026", "San Isidro → Riachuelo (Uruguay) → San Isidro", "Ida y vuelta a Riachuelo",
-        "Timonel · Responsable de gritar «¡botavara!» (con algo de retraso)",
+        "Timonel · Responsable de gritar «¡botavara!» (con mal timing)",
         "Ella iba al timón y descubrió que las trasluchadas no son su fuerte: la botavara "
         "pasó de banda sin aviso, la tripulación se agachó justo y el mate no se volcó. "
         "Prioridades claras. Desde entonces, a favor del viento, prefiere virar por avante "
