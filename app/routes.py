@@ -108,6 +108,12 @@ TRAJECTORY: list[Leg] = [
     Leg("16 de mayo de 2026", "Fórmula PRFV 2026", "Campeona", "Co-capitana y proa",
         "Co-capitana y proa a la vez: desde adelante se ve todo primero, incluida la "
         "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
+    Leg("2026", "San Isidro → Riachuelo → San Isidro", "Ida y vuelta al Riachuelo",
+        "Tripulante · Especialista en agacharse a tiempo",
+        "Descubrimiento del viaje: las trasluchadas no son su fuerte. La botavara pasó de "
+        "banda sin avisar, ella se agachó justo y el mate no se volcó. Prioridades claras. "
+        "Desde entonces, a favor del viento, prefiere virar por avante y dar la vuelta "
+        "larga."),
     Leg("2026", "Escuela del Duende Chino Náutico", "Curso de regatas", "Alumna avanzada",
         "Nadie conoce su nombre real. Aparece en el muelle, explica la largada perfecta y "
         "se esfuma antes de que alguien le ofrezca chipa. Lucila anotó todo."),

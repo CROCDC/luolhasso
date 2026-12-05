@@ -54,6 +54,9 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
         assert name in logbook
     assert 'href="#trayectoria"' in html
     assert "se disfruta con facturas y mucho, mucho mate." in TRAJECTORY[1].text
+    titles = [leg.title for leg in TRAJECTORY]
+    assert titles.index("Campeona") < titles.index("Ida y vuelta al Riachuelo") \
+        < titles.index("Curso de regatas")
     voyage = TRAJECTORY[-1]
     assert voyage.role == "Capitana"
     assert "hora y media" not in voyage.text
