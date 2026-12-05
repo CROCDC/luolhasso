@@ -267,6 +267,12 @@ section{padding:8rem var(--gutter)}
 .rules li:hover div{transform:translateX(6px)}
 .rules h3{font-size:1.75rem;font-weight:500;line-height:1.15;margin-bottom:.45rem}
 .rules li p{color:var(--muted);font-size:1rem;line-height:1.6}
+.rules-new{margin-top:3.4rem}
+.rules-new-title{display:flex;align-items:center;justify-content:center;gap:1.2rem;font:400 .72rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#9e3029}
+.rules-new-title::before,.rules-new-title::after{content:"";flex:1;max-width:11rem;height:1px;background:rgba(158,48,41,.4)}
+.rules .rules-new ol{margin-top:1.2rem}
+.rules-new li span{padding-top:2.35rem}
+.badge-new{display:inline-block;margin:0 0 .7rem;padding:.3em .65em .25em;font:400 .56rem/1 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:#9e3029;border:1px solid rgba(158,48,41,.55);border-radius:2px;transform:rotate(-3deg);transform-origin:0 50%}
 .rules-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2.5rem}
 .signature{border-top:1px solid var(--rule);padding-top:1rem;min-width:14rem}
 .signature b{display:inline-block;font:italic 400 2rem/1.1 var(--serif)}
@@ -772,6 +778,7 @@ nexttech-footer{display:block;min-height:82px;margin-top:2.6rem;padding-top:1.2r
   .rules{padding-left:1.5rem;padding-right:1.5rem}
   .rules li,.rules li:last-child:nth-child(odd){gap:1rem}
   .rules li span,.rules li:last-child:nth-child(odd) span{flex-basis:2rem}
+  .rules-new-title{letter-spacing:.24em;gap:.9rem}
   .rules-foot{flex-direction:column-reverse;align-items:center;gap:2rem;text-align:center}
   .gauge{grid-template-columns:128px 1fr;gap:1.3rem}
   .gauge figcaption b{font-size:1.7rem}

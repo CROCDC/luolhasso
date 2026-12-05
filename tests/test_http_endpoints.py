@@ -9,8 +9,8 @@ from urllib.parse import parse_qs, urlparse
 
 from flask import url_for
 
-from app.routes import (REQUIREMENTS, VERDICTS, WHATSAPP_MESSAGE, ZODIAC, roman,
-                        whatsapp_url)
+from app.routes import (NEW_REQUIREMENTS, REQUIREMENTS, VERDICTS, WHATSAPP_MESSAGE, ZODIAC,
+                        roman, whatsapp_url)
 
 
 def test_home_renders_every_requirement(client: Any) -> None:
@@ -20,6 +20,22 @@ def test_home_renders_every_requirement(client: Any) -> None:
     for title, detail in REQUIREMENTS:
         assert title in html
         assert detail in html
+
+
+def test_new_requirements_follow_under_their_own_heading(client: Any) -> None:
+    html = client.get("/").get_data(as_text=True)
+    heading = html.index("Nuevos requisitos")
+    assert html.index(REQUIREMENTS[-1][0]) < heading
+    first = len(REQUIREMENTS) + 1
+    assert f'<ol start="{first}">' in html
+    # The marquee above names them too, so only the rulebook after the
+    # heading counts.
+    rulebook = html[heading:]
+    for offset, (title, detail) in enumerate(NEW_REQUIREMENTS):
+        assert title in rulebook
+        assert detail in rulebook
+        assert f"<span>{roman(first + offset)}</span>" in html
+    assert html.count('class="badge-new"') == len(NEW_REQUIREMENTS)
 
 
 def test_home_states_what_makes_it_exclusive(client: Any) -> None:
