@@ -113,7 +113,6 @@ TRAJECTORY: list[Leg] = [
         "línea de llegada. La cruzó campeona. El trofeo todavía tiene migas de chipa."),
     Leg("2026", "San Isidro → Riachuelo (Uruguay) → San Isidro", "Ida y vuelta a Riachuelo",
         "Timonel · Responsable de gritar «¡botavara!» (con algo de retraso)",
-        "No confundir con el de La Boca: este Riachuelo está en Uruguay, cerca de Colonia. "
         "Ella iba al timón y descubrió que las trasluchadas no son su fuerte: la botavara "
         "pasó de banda sin aviso, la tripulación se agachó justo y el mate no se volcó. "
         "Prioridades claras. Desde entonces, a favor del viento, prefiere virar por avante "
