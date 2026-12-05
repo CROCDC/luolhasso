@@ -53,6 +53,7 @@ def test_the_logbook_tells_her_trajectory_in_order(client: Any) -> None:
                  "Fórmula PRFV 2026", "16 de mayo de 2026", "Mar del Plata", "2028"):
         assert name in logbook
     assert 'href="#trayectoria"' in html
+    assert "se disfruta con facturas y mucho, mucho mate." in TRAJECTORY[1].text
     voyage = TRAJECTORY[-1]
     assert voyage.role == "Capitana"
     assert "hora y media" not in voyage.text
