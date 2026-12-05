@@ -133,7 +133,8 @@ TRAJECTORY: list[Leg] = [
 
 #: The logbook's numbers, in the same spirit.
 TALLY: list[tuple[str, str]] = [
-    ("2", "mejores de su generación"),
+    # Mar del Plata (about 255) plus Riachuelo and back (about 65).
+    ("320", "millas de travesía, más o menos"),
     ("1", "campeonato desde la proa"),
     ("0", "barcos para la vuelta al mundo"),
     ("∞", "chipas en la despensa"),
